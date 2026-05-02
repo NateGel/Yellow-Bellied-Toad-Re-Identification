@@ -1,0 +1,21 @@
+# Dataset binaries (Python source under Data/ IS tracked)
+Data/*.zip
+Data/*.sqlite
+Data/ml_net/
+extracted/
+embeddings/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local Claude Code state
+.claude/
+
+# Model checkpoints — too large for git, reproduce via scripts.train
+models/*.pt
+
+# Jupyter scratch
+.ipynb_checkpoints/
