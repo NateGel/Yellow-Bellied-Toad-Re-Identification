@@ -59,33 +59,26 @@ class LetterboxResize:
 def build_transform(img_size: int = 224, augment: bool = False) -> transforms.Compose:
     """Standard inference transform; set augment=True for training.
 
-    Training augmentations are designed for fine-grained belly-pattern re-ID:
-      - geometric: flip, affine (shift/shear/scale), perspective, rotation
-      - photometric: strong colour jitter, Gaussian blur
-      - occlusion: random erasing (forces the model to use the whole pattern)
+    Belly patterns are fine-grained: yellow-vs-black hue and sharp spot edges
+    *are* the identity signal. Augmentation is intentionally mild — only
+    nuisance variation a real toad would exhibit (small pose shift, exposure
+    drift) without distorting hue, sharpness, or spot geometry.
     """
     steps = [LetterboxResize(img_size)]
     if augment:
         steps += [
             transforms.RandomHorizontalFlip(),
             transforms.RandomAffine(
-                degrees=15,
-                translate=(0.05, 0.05),
-                scale=(0.9, 1.1),
-                shear=5,
+                degrees=5,
+                translate=(0.02, 0.02),
+                scale=(0.95, 1.05),
             ),
-            transforms.RandomPerspective(distortion_scale=0.15, p=0.3),
-            transforms.ColorJitter(
-                brightness=0.4, contrast=0.4, saturation=0.3, hue=0.05,
-            ),
-            transforms.GaussianBlur(kernel_size=5, sigma=(0.1, 2.0)),
+            transforms.ColorJitter(brightness=0.15, contrast=0.15),
         ]
     steps += [
         transforms.ToTensor(),
         transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD),
     ]
-    if augment:
-        steps.append(transforms.RandomErasing(p=0.3, scale=(0.02, 0.15)))
     return transforms.Compose(steps)
 
 
