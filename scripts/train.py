@@ -194,7 +194,7 @@ def main() -> None:
     )
     # Model
     parser.add_argument("--backbone",          default="dinov2_s",
-                        choices=["dinov2_s", "dinov2_b"])
+                        choices=["dinov2_s", "dinov2_b", "dinov2_l"])
     parser.add_argument("--embed-dim",         type=int, default=256,
                         help="Output embedding dimensionality")
     # Training schedule
