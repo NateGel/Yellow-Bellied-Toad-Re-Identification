@@ -3,8 +3,7 @@
 Fine-grained re-identification of *Bombina variegata* individuals from
 photographs of their distinctive yellow-and-black belly patterns. The pipeline
 fine-tunes a DINOv2 ViT backbone with ArcFace metric learning and retrieves
-matches via cosine k-NN on a FAISS index, with optional k-reciprocal
-re-ranking and test-time augmentation.
+matches via cosine k-NN on a FAISS index, with test-time augmentation.
 
 ## Repository layout
 
@@ -21,13 +20,12 @@ models/
   *.pt                    # checkpoints (gitignored — reproduce via scripts.train)
 notebooks/
   01_eda.ipynb            # exploratory data analysis
-  02_baseline.ipynb       # frozen DINOv2 baseline retrieval
-  03_evaluation.ipynb     # fine-tuned + re-rank evaluation, plots
+  02_evaluation.ipynb     # fine-tuned model evaluation, plots
+  03_model_comparison.ipynb  # DINOv2-S/B/L backbone ablation
 scripts/
   extract_embeddings.py   # images → L2-normed embeddings
   train.py                # fine-tune ArcFace + DINOv2
   evaluate_retrieval.py   # Rank-k, mAP, EER, threshold scan
-  rerank.py               # k-reciprocal Jaccard re-ranking module
 requirements.txt
 ```
 
@@ -81,8 +79,6 @@ single-capture individuals. Useful before tweaking hyperparameters but skippable
 ```bash
 # Extract baseline embeddings (no fine-tuning, no tag suffix)
 python -m scripts.extract_embeddings
-
-# Or run notebooks/02_baseline.ipynb for an interactive walkthrough.
 ```
 
 Output: `embeddings/{train,val,test}_color_{embeddings,labels,element_ids}.npy`.
@@ -92,6 +88,9 @@ Output: `embeddings/{train,val,test}_color_{embeddings,labels,element_ids}.npy`.
 python -m scripts.evaluate_retrieval --query val
 python -m scripts.evaluate_retrieval --query test
 ```
+
+Baseline numbers and side-by-side comparison with the fine-tuned model live in
+`notebooks/02_evaluation.ipynb`.
 
 ### 3. Fine-tune — ArcFace + DINOv2
 
@@ -138,21 +137,20 @@ horizontal flip, 95% center crop) and re-normalises. The output filenames
 get the checkpoint stem as a tag — e.g.
 `embeddings/val_color_best_model_embeddings.npy`.
 
-### 5. Evaluate with re-ranking
+### 5. Evaluate the fine-tuned model
 
 ```bash
-python -m scripts.evaluate_retrieval --tag best_model --rerank --query val
-python -m scripts.evaluate_retrieval --tag best_model --rerank --query test
+python -m scripts.evaluate_retrieval --tag best_model --query val
+python -m scripts.evaluate_retrieval --tag best_model --query test
 ```
 
 Reports Rank-1 / Rank-5 / Rank-10 / mAP (closed-set) and the FAR/FRR curve
 plus EER (open-set). The threshold scan is saved to
 `embeddings/threshold_scan_<query>_<kind>_<tag>.npy` for plotting.
 
-### 6. Visualise — `notebooks/03_evaluation.ipynb`
+### 6. Visualise — `notebooks/02_evaluation.ipynb`
 
-CMC curves, FAR/FRR plots, retrieval examples, with-vs-without re-rank
-comparison.
+CMC curves, FAR/FRR plots, retrieval examples, per-individual difficulty.
 
 ## TL;DR — full pipeline from scratch
 
@@ -162,8 +160,8 @@ python -m scripts.extract_embeddings                                    # baseli
 python -m scripts.evaluate_retrieval                                    # baseline metrics
 python -m scripts.train                                                 # fine-tune
 python -m scripts.extract_embeddings --checkpoint models/best_model.pt --tta
-python -m scripts.evaluate_retrieval --tag best_model --rerank
-python -m scripts.evaluate_retrieval --tag best_model --rerank --query test
+python -m scripts.evaluate_retrieval --tag best_model
+python -m scripts.evaluate_retrieval --tag best_model --query test
 ```
 
 ## Hardware notes
@@ -187,8 +185,8 @@ python -m scripts.evaluate_retrieval --tag best_model --rerank --query test
 - **Augmentation:** flip, affine (shift/shear/scale), perspective, ColorJitter,
   GaussianBlur, RandomErasing.
 - **Retrieval:** FAISS `IndexFlatIP` over unit-norm vectors (cosine similarity).
-- **Optional post-processing:** k-reciprocal re-ranking (Zhong et al., CVPR
-  2017) — Jaccard distance over k1=20 reciprocal sets, blended with the
-  original cosine similarity at λ=0.3.
 - **Test-time augmentation:** average of 3 deterministic transforms, then
   re-L2-normalise.
+- **Post-processing tested but dropped:** k-reciprocal re-ranking (Zhong et al.,
+  CVPR 2017) consistently reduced Rank-1 on this dataset — its dense-gallery
+  assumption breaks at ~2.6 images/individual. See `notebooks/02_evaluation.ipynb`.

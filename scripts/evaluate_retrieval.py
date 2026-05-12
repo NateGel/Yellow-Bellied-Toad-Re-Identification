@@ -24,8 +24,6 @@ from pathlib import Path
 import faiss
 import numpy as np
 
-from scripts.rerank import rerank
-
 EMB_DIR = Path(__file__).parent.parent / "embeddings"
 
 
@@ -90,8 +88,7 @@ def threshold_scan(query_labels: np.ndarray, gallery_labels: np.ndarray,
 
 # ── Main evaluation ───────────────────────────────────────────────────────────
 
-def evaluate(query_split: str, kind: str, k_max: int = 10, tag: str = "",
-             use_rerank: bool = False) -> None:
+def evaluate(query_split: str, kind: str, k_max: int = 10, tag: str = "") -> None:
     train_embs, train_labels = load("train", kind, tag)
     query_embs, query_labels = load(query_split, kind, tag)
 
@@ -105,21 +102,10 @@ def evaluate(query_split: str, kind: str, k_max: int = 10, tag: str = "",
     index.add(train_embs)
     distances, indices = index.search(query_embs, k_max)
 
-    if use_rerank:
-        print("\n  Applying k-reciprocal re-ranking …")
-        distances, indices = rerank(
-            query_embs, train_embs, indices, distances,
-            k1=20, k2=6, lambda_value=0.3,
-        )
-
     # ── Closed-set evaluation ─────────────────────────────────────────────────
     train_id_set = set(train_labels.tolist())
     known_mask   = np.array([ql in train_id_set for ql in query_labels])
-    kq_embs      = query_embs[known_mask]
     kq_labels    = query_labels[known_mask]
-
-    # Re-compute indices with re-ranking applied for known queries
-    kq_distances = distances[known_mask]
     kq_indices   = indices[known_mask]
 
     r1  = rank_accuracy(kq_labels, train_labels, kq_indices, k=1)
@@ -166,11 +152,8 @@ def main() -> None:
     parser.add_argument("--k",     type=int, default=10)
     parser.add_argument("--tag",   default="",
                         help="Embedding file suffix, e.g. 'best_model' for fine-tuned embeddings")
-    parser.add_argument("--rerank", action="store_true",
-                        help="Apply k-reciprocal re-ranking post-processing")
     args = parser.parse_args()
-    evaluate(args.query, args.kind, k_max=args.k, tag=args.tag,
-             use_rerank=args.rerank)
+    evaluate(args.query, args.kind, k_max=args.k, tag=args.tag)
 
 
 if __name__ == "__main__":
