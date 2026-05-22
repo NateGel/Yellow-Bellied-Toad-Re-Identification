@@ -31,8 +31,8 @@ FINETUNE_EPOCHS="${FINETUNE_EPOCHS:-0}" # stage-2 epochs (0 = head-only)
 UNFREEZE_BLOCKS="${UNFREEZE_BLOCKS:-0}"
 COLOR_CKPT="models/best_model.pt"
 MASK_CKPT="models/mask_gray/best_model.pt"
-DUAL_DIR="models/dual"
-TAG="dual_model"
+DUAL_DIR="${DUAL_DIR:-models/dual}"   # override to keep stage-1 and stage-2 side by side
+TAG="${TAG:-dual_model}"              # e.g. DUAL_DIR=models/dual_ft TAG=dual_ft for the adaptive run
 
 for f in "$COLOR_CKPT" "$MASK_CKPT"; do
   [[ -f "$f" ]] || { echo "ERROR: required checkpoint $f not found."; exit 1; }

@@ -70,7 +70,8 @@ class PairedBellyDataset(Dataset):
     """
 
     def __init__(self, split: str, img_size: int = 518,
-                 augment: bool = False, meta_path: Path = META):
+                 augment: bool = False, return_raw: bool = False,
+                 meta_path: Path = META):
         df = pd.read_csv(meta_path)
         df["year"] = df["year"].astype(str)
         df["split"] = df["year"].map(SPLIT_MAP)
@@ -83,7 +84,8 @@ class PairedBellyDataset(Dataset):
 
         all_ids = sorted(self.df["individual_id"].unique())
         self.id2label = {uid: i for i, uid in enumerate(all_ids)}
-        self.transform = PairedTransform(img_size=img_size, augment=augment)
+        self.return_raw = return_raw
+        self.transform = None if return_raw else PairedTransform(img_size=img_size, augment=augment)
 
     def __len__(self) -> int:
         return len(self.df)
@@ -92,9 +94,12 @@ class PairedBellyDataset(Dataset):
         row = self.df.iloc[idx]
         color = Image.open(EXTRACTED / row["color_pattern_path"]).convert("RGB")
         mask = Image.open(EXTRACTED / row["pattern_path"]).convert("RGB")
-        color_t, mask_t = self.transform(color, mask)
         label = self.id2label[row["individual_id"]]
-        return color_t, mask_t, label, int(row["individual_id"]), int(row["element_id"])
+        ids = (label, int(row["individual_id"]), int(row["element_id"]))
+        if self.return_raw:
+            return color, mask, *ids          # raw PIL images for TTA
+        color_t, mask_t = self.transform(color, mask)
+        return color_t, mask_t, *ids
 
 
 def get_paired_loader(

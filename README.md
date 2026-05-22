@@ -196,13 +196,42 @@ memory stays close to a single model. Stage 2 (optional) unfreezes the last N
 ViT blocks of each branch.
 
 ```bash
-bash scripts/run_step2_dual.sh                          # head-only (stage 1)
-FINETUNE_EPOCHS=10 UNFREEZE_BLOCKS=4 bash scripts/run_step2_dual.sh   # + stage 2
+# stage 1: frozen branches, fusion head only
+bash scripts/run_step2_dual.sh
+
+# stage 2 (adaptive): branches co-adapt under ArcFace — kept side by side
+DUAL_DIR=models/dual_ft TAG=dual_ft FINETUNE_EPOCHS=10 UNFREEZE_BLOCKS=4 \
+  bash scripts/run_step2_dual.sh
 ```
 
-Trains → `models/dual/`, extracts fused embeddings, and evaluates with
-`evaluate_retrieval.py --kind dual`. The verdict: does dual-branch test Rank-1
-beat the solo **mask** model?
+`DUAL_DIR` / `TAG` are overridable so the frozen-fusion and adaptive variants
+don't overwrite each other — both can appear in the comparison table.
+
+### Unified comparison table (for the paper)
+
+`scripts/compare_models.py` scores color / mask / dual on the **identical**
+query set (captures aligned by `element_id`) under one protocol — the table to
+cite. Keep the protocol consistent: the step-1/step-2 scripts produce **no-TTA**
+embeddings for all models, so the default tags give a clean, comparable table.
+
+```bash
+python -m scripts.compare_models --query test --csv embeddings/comparison_test.csv
+python -m scripts.compare_models --query val
+# add the adaptive dual variant as an extra row:
+python -m scripts.compare_models --query test --extra "dual-ft:dual:dual_ft"
+```
+
+### Overnight master run
+
+`scripts/run_all.sh` does the whole paper sweep in one go: trains every model
+(skipping any whose checkpoint already exists), extracts no-TTA **and** TTA
+embeddings for all four models (color, mask, dual frozen-fusion, dual adaptive),
+and writes the four comparison tables to `embeddings/comparison_*.csv`.
+
+```bash
+bash scripts/run_all.sh                    # leave running overnight
+FORCE_TRAIN=1 NUM_WORKERS=16 bash scripts/run_all.sh
+```
 
 ## Hardware notes
 
