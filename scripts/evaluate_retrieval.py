@@ -148,7 +148,7 @@ def evaluate(query_split: str, kind: str, k_max: int = 10, tag: str = "") -> Non
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--query", default="val",   choices=["val", "test"])
-    parser.add_argument("--kind",  default="color", choices=["color", "gray"])
+    parser.add_argument("--kind",  default="color", choices=["color", "gray", "dual"])
     parser.add_argument("--k",     type=int, default=10)
     parser.add_argument("--tag",   default="",
                         help="Embedding file suffix, e.g. 'best_model' for fine-tuned embeddings")

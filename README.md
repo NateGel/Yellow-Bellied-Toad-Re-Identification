@@ -183,6 +183,27 @@ Requires `models/best_model.pt` (color checkpoint) and `extracted/` present.
 The final `ΔR1 (fused − best single)` line is the verdict: positive → masks
 add complementary signal → proceed to a jointly-trained dual-branch model.
 
+### Step 2 — dual-branch (learned fusion)
+
+Fixed-weight late fusion can't beat the solo mask model when one modality
+dominates. Step 2 trains a `DualBranchReIDModel` (`models/dual_branch.py`):
+the color and mask branches are **warm-started** from the step-0/step-1
+checkpoints and **frozen**, their two 512-d embeddings are concatenated, and a
+small **fusion head** is trained end-to-end under one ArcFace loss
+(`scripts/train_dual.py`, paired data from `Data/paired_dataset.py` with
+synchronised geometric augmentation). Frozen branches run under `no_grad`, so
+memory stays close to a single model. Stage 2 (optional) unfreezes the last N
+ViT blocks of each branch.
+
+```bash
+bash scripts/run_step2_dual.sh                          # head-only (stage 1)
+FINETUNE_EPOCHS=10 UNFREEZE_BLOCKS=4 bash scripts/run_step2_dual.sh   # + stage 2
+```
+
+Trains → `models/dual/`, extracts fused embeddings, and evaluates with
+`evaluate_retrieval.py --kind dual`. The verdict: does dual-branch test Rank-1
+beat the solo **mask** model?
+
 ## Hardware notes
 
 - **MPS (Apple Silicon):** `--num-workers` is forced to 0 (forked workers +
