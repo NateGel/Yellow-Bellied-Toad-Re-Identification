@@ -164,6 +164,25 @@ python -m scripts.evaluate_retrieval --tag best_model
 python -m scripts.evaluate_retrieval --tag best_model --query test
 ```
 
+## Experiment: structure-mask fusion (branch `feature/structure-mask-fusion`)
+
+Step 1 tests whether the binary belly-pattern **mask** (the grayscale
+`extracted/patterns/`, which is ~99.9% pure black/white) adds anything on top
+of the fine-tuned color model, via **late fusion**: train a mask-only model
+with the identical recipe, then combine the two L2-normed embeddings per
+capture (`fuse_eval.py`). The color baseline is never overwritten — the mask
+model lives in `models/mask_gray/`.
+
+One command does train → extract (both models) → mask-only eval → fusion eval:
+
+```bash
+bash scripts/run_step1_mask.sh           # FORCE_TRAIN=1 to retrain
+```
+
+Requires `models/best_model.pt` (color checkpoint) and `extracted/` present.
+The final `ΔR1 (fused − best single)` line is the verdict: positive → masks
+add complementary signal → proceed to a jointly-trained dual-branch model.
+
 ## Hardware notes
 
 - **MPS (Apple Silicon):** `--num-workers` is forced to 0 (forked workers +
