@@ -16,6 +16,7 @@ __pycache__/
 
 # Model checkpoints — too large for git, reproduce via scripts.train
 models/*.pt
+models/**/*.pt
 
 # Jupyter scratch
 .ipynb_checkpoints/
