@@ -233,6 +233,26 @@ bash scripts/run_all.sh                    # leave running overnight
 FORCE_TRAIN=1 NUM_WORKERS=16 bash scripts/run_all.sh
 ```
 
+### Benchmark: frozen MegaDescriptor (Reviewer 2, comment 3)
+
+`scripts/run_megadescriptor.sh` evaluates the pretrained animal re-ID model
+[MegaDescriptor-L-384](https://huggingface.co/BVRA/MegaDescriptor-L-384)
+**out-of-the-box (no training)** on RGB and on binary masks (3 identical
+channels). Preprocessing follows the model card: `Resize((384,384))` →
+`Normalize(0.5, 0.5)`, no TTA. Metrics use the same protocol and aligned query
+set as `compare_models.py`; the no-TTA DINOv2+ArcFace `best_model` embeddings
+are added as reference rows when present.
+
+```bash
+bash scripts/run_megadescriptor.sh
+MODEL=BVRA/MegaDescriptor-B-224 IMG_SIZE=224 bash scripts/run_megadescriptor.sh  # fallback
+```
+
+Writes `embeddings/comparison_megadescriptor_l384_{val,test}.csv` and
+`embeddings/megadescriptor_l384_config.json` (model revision, library versions,
+preprocessing). Results, configuration and assessment:
+[`docs/megadescriptor_benchmark.md`](docs/megadescriptor_benchmark.md).
+
 ## Hardware notes
 
 - **MPS (Apple Silicon):** `--num-workers` is forced to 0 (forked workers +
