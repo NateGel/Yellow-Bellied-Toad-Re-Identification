@@ -56,15 +56,34 @@ class LetterboxResize:
         return ImageOps.expand(img, padding, fill=self.fill)
 
 
-def build_transform(img_size: int = 224, augment: bool = False) -> transforms.Compose:
+def resize_op(img_size: int, resize: str = "letterbox"):
+    """'letterbox' (aspect-preserving + pad, DINOv2 pipeline) or 'stretch'
+    (Resize((s, s)), MegaDescriptor model card)."""
+    if resize == "letterbox":
+        return LetterboxResize(img_size)
+    if resize == "stretch":
+        return transforms.Resize((img_size, img_size))
+    raise ValueError(f"unknown resize mode: {resize!r}")
+
+
+def build_transform(
+    img_size: int = 224,
+    augment: bool = False,
+    resize: str = "letterbox",
+    mean: tuple = IMAGENET_MEAN,
+    std: tuple = IMAGENET_STD,
+) -> transforms.Compose:
     """Standard inference transform; set augment=True for training.
 
     Belly patterns are fine-grained: yellow-vs-black hue and sharp spot edges
     *are* the identity signal. Augmentation is intentionally mild — only
     nuisance variation a real toad would exhibit (small pose shift, exposure
     drift) without distorting hue, sharpness, or spot geometry.
+
+    `resize`/`mean`/`std` are backbone-specific (models.backbone.BACKBONE_PREPROC);
+    the augmentations are identical for every backbone.
     """
-    steps = [LetterboxResize(img_size)]
+    steps = [resize_op(img_size, resize)]
     if augment:
         steps += [
             transforms.RandomHorizontalFlip(),
@@ -77,7 +96,7 @@ def build_transform(img_size: int = 224, augment: bool = False) -> transforms.Co
         ]
     steps += [
         transforms.ToTensor(),
-        transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD),
+        transforms.Normalize(mean, std),
     ]
     return transforms.Compose(steps)
 

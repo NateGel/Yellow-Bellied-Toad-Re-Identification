@@ -27,6 +27,11 @@ embeddings ({split}_{color,gray}_best_model_*.npy, as written by
 run_step1_mask.sh). If they are missing, only the MegaDescriptor rows are
 evaluated.
 
+Fine-tuned MegaDescriptor rows (MegaDescriptor + ArcFace, trained with the
+identical DINOv2 recipe by scripts/run_megadescriptor_ft.sh) are added when the
+no-TTA embeddings {split}_{color,gray}_<ft-tag>_*.npy exist
+(default ft-tag: <tag>_ft, e.g. megadescriptor_l384_ft).
+
 Run (or use scripts/run_megadescriptor.sh):
     python -m scripts.eval_megadescriptor                 # extract + evaluate
     python -m scripts.eval_megadescriptor --skip-extract  # evaluate only
@@ -163,7 +168,8 @@ def _have(kind: str, tag: str) -> bool:
                for s in ("train", "val", "test"))
 
 
-def evaluate(query_split: str, tag: str, ref_tag: str, k: int = 10) -> None:
+def evaluate(query_split: str, tag: str, ref_tag: str, k: int = 10,
+             ft_tag: str | None = None) -> None:
     specs = [
         ("DINOv2+ArcFace RGB", "color", ref_tag),
         ("DINOv2+ArcFace Mask", "gray", ref_tag),
@@ -177,6 +183,13 @@ def evaluate(query_split: str, tag: str, ref_tag: str, k: int = 10) -> None:
         ("MegaDescriptor RGB", "color", tag),
         ("MegaDescriptor Mask", "gray", tag),
     ]
+    if ft_tag:
+        for name, kind in (("MegaDescriptor+ArcFace RGB", "color"),
+                           ("MegaDescriptor+ArcFace Mask", "gray")):
+            if _have(kind, ft_tag):
+                specs.append((name, kind, ft_tag))
+            else:
+                print(f"[info] no fine-tuned embeddings for {name} ({kind}/{ft_tag}); row skipped")
     gallery, g_lab, n_g = load_all("train", specs)
     query, q_lab, n_q = load_all(query_split, specs)
 
@@ -187,9 +200,9 @@ def evaluate(query_split: str, tag: str, ref_tag: str, k: int = 10) -> None:
         rows.append({"model": name, "R1": m["r1"], "R5": m["r5"], "R10": m["r10"],
                      "mAP": m["mAP"], "EER": m["eer"]})
     print(f"  ({m['n_known']} known / {m['n_novel']} novel queries)")
-    print(f"  {'model':<22}{'R1':>7}{'R5':>7}{'R10':>7}{'mAP':>7}{'EER':>7}")
+    print(f"  {'model':<30}{'R1':>7}{'R5':>7}{'R10':>7}{'mAP':>7}{'EER':>7}")
     for r in rows:
-        print(f"  {r['model']:<22}" + "".join(
+        print(f"  {r['model']:<30}" + "".join(
             f"{100 * r[c]:>7.1f}" for c in ("R1", "R5", "R10", "mAP", "EER")))
 
     out = EMB_DIR / f"comparison_{tag}_{query_split}.csv"
@@ -208,6 +221,9 @@ def main() -> None:
     p.add_argument("--img-size", type=int, default=DEFAULT_IMG_SIZE)
     p.add_argument("--ref-tag", default="best_model",
                    help="tag of the no-TTA DINOv2+ArcFace reference embeddings")
+    p.add_argument("--ft-tag", default=None,
+                   help="tag of the fine-tuned MegaDescriptor+ArcFace embeddings "
+                        "(default: <tag>_ft); rows are skipped if absent")
     p.add_argument("--skip-extract", action="store_true")
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--num-workers", type=int, default=4)
@@ -230,7 +246,7 @@ def main() -> None:
         write_config(model, args.model, args.img_size, device, tag)
 
     for split in ("val", "test"):
-        evaluate(split, tag, args.ref_tag, args.k)
+        evaluate(split, tag, args.ref_tag, args.k, args.ft_tag or f"{tag}_ft")
 
 
 if __name__ == "__main__":

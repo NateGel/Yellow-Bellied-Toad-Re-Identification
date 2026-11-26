@@ -1,7 +1,8 @@
 """
 model.py
 --------
-Fine-tuneable re-ID model: DINOv2 backbone + L2-normalised projection head.
+Fine-tuneable re-ID model: pretrained backbone (DINOv2 ViT or MegaDescriptor
+Swin) + L2-normalised projection head.
 
 The model outputs unit-norm embeddings suitable for:
   - ArcFace loss during training (pytorch-metric-learning handles the classifier)
@@ -20,7 +21,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from models.backbone import build_backbone, EMBEDDING_DIMS
+from models.backbone import (build_backbone, EMBEDDING_DIMS,
+                             transformer_blocks, trainable_suffix)
 
 
 class ToadReIDModel(nn.Module):
@@ -31,7 +33,8 @@ class ToadReIDModel(nn.Module):
     Inference mode: embeddings are unit-norm → cosine / dot-product retrieval
 
     Args:
-        backbone_name:   'dinov2_s' | 'dinov2_b'
+        backbone_name:   'dinov2_s' | 'dinov2_b' | 'dinov2_l' |
+                         'megadescriptor_l' | 'megadescriptor_b'
         embed_dim:       output embedding dimensionality (default 256)
         freeze_backbone: freeze all backbone weights on construction
         unfreeze_last_n: immediately unfreeze this many ViT blocks from the end
@@ -70,12 +73,14 @@ class ToadReIDModel(nn.Module):
     # ── Freeze helpers ────────────────────────────────────────────────────────
 
     def _unfreeze_last_n_blocks(self, n: int) -> None:
-        """Unfreeze the last *n* transformer blocks and the final LayerNorm."""
-        blocks = list(self.backbone.blocks)
-        if n > len(blocks):
-            n = len(blocks)
-        for block in blocks[-n:]:
-            for p in block.parameters():
+        """Unfreeze the last *n* transformer blocks and the final LayerNorm.
+
+        Swin (MegaDescriptor): blocks are counted across stages; PatchMerging
+        layers inside the unfrozen suffix are unfrozen too (see
+        models.backbone.trainable_suffix).
+        """
+        for module in trainable_suffix(self.backbone, n):
+            for p in module.parameters():
                 p.requires_grad_(True)
         # Final norm after the transformer blocks
         if hasattr(self.backbone, "norm"):
@@ -106,8 +111,13 @@ class ToadReIDModel(nn.Module):
         self.projector.train()
         # Walk backbone: frozen parameters → eval the parent module; unfrozen → train
         self.backbone.eval()   # default to eval; re-enable only unfrozen blocks
-        for block in self.backbone.blocks:
-            if any(p.requires_grad for p in block.parameters(recurse=False)):
+        # NB: recurse=True — a ViT/Swin block holds no direct parameters, so the
+        # former recurse=False check never matched. With dropout = drop_path = 0
+        # (DINOv2 defaults; MegaDescriptor built with drop_path_rate=0) train
+        # and eval mode are numerically identical, so this does not change
+        # existing results.
+        for block in trainable_suffix(self.backbone, len(transformer_blocks(self.backbone))):
+            if any(p.requires_grad for p in block.parameters()):
                 block.train()
         if hasattr(self.backbone, "norm"):
             if any(p.requires_grad for p in self.backbone.norm.parameters()):

@@ -18,8 +18,13 @@ def get_loader(
     num_workers: int = 4,
     augment: bool = False,
     sampler: Sampler | None = None,
+    preproc: dict | None = None,
 ) -> DataLoader:
-    transform = build_transform(img_size=img_size, augment=(augment and split == "train"))
+    """preproc: optional dict(resize=..., mean=..., std=...) — backbone-specific
+    input preprocessing (see models.backbone.BACKBONE_PREPROC). None = DINOv2
+    pipeline (letterbox + ImageNet normalisation)."""
+    pp = {k: v for k, v in (preproc or {}).items() if k in ("resize", "mean", "std")}
+    transform = build_transform(img_size=img_size, augment=(augment and split == "train"), **pp)
     dataset = BellyPatternDataset(split=split, kind=kind, transform=transform)
     # When a custom sampler is provided, shuffle must be False.
     shuffle = (split == "train" and augment) if sampler is None else False

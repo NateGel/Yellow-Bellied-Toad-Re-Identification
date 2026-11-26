@@ -4,7 +4,7 @@ torchvision>=0.17.0
 timm>=0.9.16
 
 # Metric learning
-pytorch-metric-learning>=2.4.0
+pytorch-metric-learning>=2.4.0,<3  # 3.x changed the MPerClassSampler API
 
 # Fast nearest-neighbor search
 faiss-cpu>=1.8.0

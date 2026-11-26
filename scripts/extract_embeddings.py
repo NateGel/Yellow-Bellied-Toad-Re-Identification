@@ -38,8 +38,8 @@ from tqdm import tqdm
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from Data.splits import get_loader
-from Data.dataset import LetterboxResize, IMAGENET_MEAN, IMAGENET_STD
-from models.backbone import build_backbone
+from Data.dataset import resize_op
+from models.backbone import BACKBONE_CONFIGS, build_backbone, preproc_for
 from models.model import ToadReIDModel
 
 EMB_DIR = Path(__file__).parent.parent / "embeddings"
@@ -51,6 +51,28 @@ def _device() -> str:
     if torch.backends.mps.is_available():
         return "mps"
     return "cpu"
+
+
+def resolve_preproc(backbone_name: str, checkpoint_path: str | None) -> dict:
+    """Input preprocessing used for extraction.
+
+    Fine-tuned: exactly what train.py stored in the checkpoint args. Old
+    checkpoints (before backbone-specific preprocessing existed) store neither
+    resize nor mean/std → DINOv2 pipeline (letterbox + ImageNet), i.e. the
+    previous behaviour; their stored img_size is used.
+    Baseline: backbone default.
+    """
+    if checkpoint_path is None:
+        return preproc_for(backbone_name)
+    a = torch.load(checkpoint_path, map_location="cpu", weights_only=False)["args"]
+    pp = preproc_for(a["backbone"])
+    if "resize" not in a:                     # legacy checkpoint
+        pp = preproc_for("dinov2_b")
+    pp["img_size"] = a.get("img_size") or pp["img_size"]
+    pp["resize"] = a.get("resize") or pp["resize"]
+    pp["mean"] = tuple(a.get("norm_mean") or pp["mean"])
+    pp["std"] = tuple(a.get("norm_std") or pp["std"])
+    return pp
 
 
 def build_forward_fn(backbone_name: str, checkpoint_path: str | None, device: str):
@@ -95,33 +117,36 @@ def build_forward_fn(backbone_name: str, checkpoint_path: str | None, device: st
     return forward_fn
 
 
-def _build_tta_transforms(img_size: int):
+def _build_tta_transforms(img_size: int, preproc: dict):
     """Return a list of deterministic TTA transforms (original + variants).
 
     Each transform produces a tensor ready for the model.  The caller
     averages the resulting embeddings and re-normalises.
     """
-    base = [LetterboxResize(img_size), transforms.ToTensor(),
-            transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD)]
-    flipped = [LetterboxResize(img_size), transforms.RandomHorizontalFlip(p=1.0),
-               transforms.ToTensor(), transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD)]
+    resize = lambda: resize_op(img_size, preproc["resize"])
+    norm = lambda: transforms.Normalize(preproc["mean"], preproc["std"])
+    base = [resize(), transforms.ToTensor(), norm()]
+    flipped = [resize(), transforms.RandomHorizontalFlip(p=1.0),
+               transforms.ToTensor(), norm()]
     # Slight 5-crop-style centre crop (95% of the image) to capture minor
     # translation robustness without heavy augmentation.
-    cropped = [LetterboxResize(img_size),
+    cropped = [resize(),
                transforms.CenterCrop(int(img_size * 0.95)),
                transforms.Resize(img_size),
                transforms.ToTensor(),
-               transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD)]
+               norm()]
     return [transforms.Compose(t) for t in [base, flipped, cropped]]
 
 
 def extract(split: str, kind: str, forward_fn, batch_size: int,
             num_workers: int, tag: str, tta: bool = False,
-            img_size: int = 518) -> None:
+            img_size: int = 518, preproc: dict | None = None) -> None:
+    preproc = preproc or preproc_for("dinov2_b")
     if not tta:
         loader = get_loader(split, kind=kind, img_size=img_size,
                             batch_size=batch_size,
-                            num_workers=num_workers, augment=False)
+                            num_workers=num_workers, augment=False,
+                            preproc=preproc)
         n = len(loader.dataset)
         tag_str = f" [{tag}]" if tag else ""
         print(f"Extracting [{split}] ({kind}){tag_str} — {n} images …")
@@ -138,7 +163,7 @@ def extract(split: str, kind: str, forward_fn, batch_size: int,
     else:
         # ── TTA: embed each image under multiple transforms, average ─────
         from Data.dataset import BellyPatternDataset
-        tta_transforms = _build_tta_transforms(img_size)
+        tta_transforms = _build_tta_transforms(img_size, preproc)
         tag_str = f" [{tag}]" if tag else ""
         # Build dataset once (no transform); apply TTA transforms manually.
         ds = BellyPatternDataset(split=split, kind=kind, transform=None)
@@ -184,7 +209,7 @@ def main() -> None:
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument("--backbone",    default="dinov2_s",
-                        choices=["dinov2_s", "dinov2_b", "dinov2_l"],
+                        choices=list(BACKBONE_CONFIGS),
                         help="Backbone variant (ignored when --checkpoint is given)")
     parser.add_argument("--checkpoint",  default=None,
                         help="Path to a fine-tuned ToadReIDModel .pt checkpoint; "
@@ -194,8 +219,9 @@ def main() -> None:
                              "Defaults to the checkpoint stem when --checkpoint is given, "
                              "or empty string for baseline mode.")
     parser.add_argument("--kind",        default="color", choices=["color", "gray"])
-    parser.add_argument("--img-size",    type=int, default=518,
-                        help="Input image size (should match training resolution)")
+    parser.add_argument("--img-size",    type=int, default=None,
+                        help="Input image size; default = training resolution stored "
+                             "in the checkpoint (baseline: backbone default)")
     parser.add_argument("--splits",      nargs="+", default=["train", "val", "test"])
     parser.add_argument("--batch-size",  type=int, default=64)
     parser.add_argument("--num-workers", type=int, default=4)
@@ -218,11 +244,19 @@ def main() -> None:
         args.num_workers = 0
 
     forward_fn = build_forward_fn(args.backbone, args.checkpoint, device)
+    preproc = resolve_preproc(args.backbone, args.checkpoint)
+    if args.img_size is None:
+        args.img_size = preproc["img_size"]
+    elif args.img_size != preproc["img_size"]:
+        print(f"[warn] --img-size {args.img_size} differs from training/default "
+              f"resolution {preproc['img_size']}")
+    print(f"Preproc: img_size={args.img_size}  resize={preproc['resize']}  "
+          f"mean={preproc['mean']}  std={preproc['std']}")
 
     for split in args.splits:
         extract(split, args.kind, forward_fn, args.batch_size,
                 args.num_workers, args.tag, tta=args.tta,
-                img_size=args.img_size)
+                img_size=args.img_size, preproc=preproc)
 
 
 if __name__ == "__main__":

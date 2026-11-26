@@ -11,8 +11,11 @@ os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 """
 train.py
 --------
-Fine-tune DINOv2-S/14 for yellow-bellied toad re-identification using
-ArcFace metric learning.
+Fine-tune a pretrained backbone (DINOv2 ViT, or MegaDescriptor Swin for the
+benchmark) for yellow-bellied toad re-identification using ArcFace metric
+learning. The training recipe is identical for every backbone; only the input
+preprocessing (resolution, resize mode, normalisation) is backbone-specific
+(models.backbone.BACKBONE_PREPROC) and is stored in the checkpoint.
 
 Strategy
 --------
@@ -32,6 +35,7 @@ Run:
     python -m scripts.train
     python -m scripts.train --warmup-epochs 0 --finetune-epochs 30 --unfreeze-blocks 6
     python -m scripts.train --backbone dinov2_b --embed-dim 512
+    python -m scripts.train --backbone megadescriptor_l --embed-dim 512   # 384², stretch, mean/std 0.5
 """
 
 import argparse
@@ -47,6 +51,7 @@ from tqdm import tqdm
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from Data.splits import get_loader
+from models.backbone import BACKBONE_CONFIGS, preproc_for
 from models.model import ToadReIDModel
 
 try:
@@ -189,12 +194,12 @@ def save_checkpoint(path: Path, model, loss_fn, epoch, phase, rank1, eer, args):
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Fine-tune DINOv2 for toad re-ID with ArcFace",
+        description="Fine-tune DINOv2 / MegaDescriptor for toad re-ID with ArcFace",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     # Model
     parser.add_argument("--backbone",          default="dinov2_s",
-                        choices=["dinov2_s", "dinov2_b", "dinov2_l"])
+                        choices=list(BACKBONE_CONFIGS))
     parser.add_argument("--embed-dim",         type=int, default=256,
                         help="Output embedding dimensionality")
     # Training schedule
@@ -203,7 +208,8 @@ def main() -> None:
     parser.add_argument("--finetune-epochs",   type=int, default=25,
                         help="Fine-tune epochs (unfrozen backbone blocks)")
     parser.add_argument("--unfreeze-blocks",   type=int, default=4,
-                        help="Number of ViT blocks to unfreeze in phase 2")
+                        help="Number of transformer blocks to unfreeze in phase 2 "
+                             "(Swin: counted across stages, 24 in total)")
     # Optimiser
     parser.add_argument("--lr",                type=float, default=3e-4)
     parser.add_argument("--backbone-lr-factor",type=float, default=0.1,
@@ -217,8 +223,13 @@ def main() -> None:
     # Data
     parser.add_argument("--kind",              default="color",
                         choices=["color", "gray"])
-    parser.add_argument("--img-size",          type=int, default=518,
-                        help="Input image size (DINOv2 native: 518)")
+    parser.add_argument("--img-size",          type=int, default=None,
+                        help="Input image size; default per backbone "
+                             "(DINOv2: 518, MegaDescriptor-L: 384, -B: 224)")
+    parser.add_argument("--resize",            default=None,
+                        choices=["letterbox", "stretch"],
+                        help="Resize mode; default per backbone "
+                             "(DINOv2: letterbox, MegaDescriptor: stretch as on the model card)")
     parser.add_argument("--batch-size",        type=int, default=32)
     parser.add_argument("--eval-batch-size",   type=int, default=16,
                         help="Batch size for embedding extraction during val "
@@ -232,6 +243,17 @@ def main() -> None:
     parser.add_argument("--save-dir",          default=str(MODELS_DIR))
     args = parser.parse_args()
 
+    # Backbone-specific preprocessing; stored in args → checkpoint, so that
+    # extract_embeddings reproduces it exactly.
+    pp = preproc_for(args.backbone)
+    if args.img_size is None:
+        args.img_size = pp["img_size"]
+    if args.resize is None:
+        args.resize = pp["resize"]
+    args.norm_mean = list(pp["mean"])
+    args.norm_std  = list(pp["std"])
+    preproc = dict(resize=args.resize, mean=args.norm_mean, std=args.norm_std)
+
     device   = _device()
     save_dir = Path(args.save_dir)
     save_dir.mkdir(exist_ok=True)
@@ -244,7 +266,8 @@ def main() -> None:
 
     print(f"Device    : {device}")
     print(f"Backbone  : {args.backbone}  embed_dim={args.embed_dim}")
-    print(f"Kind      : {args.kind}  img_size={args.img_size}")
+    print(f"Kind      : {args.kind}  img_size={args.img_size}  resize={args.resize}  "
+          f"mean={args.norm_mean}  std={args.norm_std}")
     print(f"Schedule  : warm-up={args.warmup_epochs}  "
           f"finetune={args.finetune_epochs}  "
           f"unfreeze_blocks={args.unfreeze_blocks}")
@@ -268,18 +291,18 @@ def main() -> None:
         "train", kind=args.kind, img_size=args.img_size,
         batch_size=args.batch_size,
         num_workers=args.num_workers, augment=True,
-        sampler=pk_sampler,
+        sampler=pk_sampler, preproc=preproc,
     )
     val_loader = get_loader(
         "val", kind=args.kind, img_size=args.img_size,
         batch_size=args.eval_batch_size,
-        num_workers=args.num_workers, augment=False,
+        num_workers=args.num_workers, augment=False, preproc=preproc,
     )
     # Separate loader for gallery (no augmentation, deterministic)
     train_eval_loader = get_loader(
         "train", kind=args.kind, img_size=args.img_size,
         batch_size=args.eval_batch_size,
-        num_workers=args.num_workers, augment=False,
+        num_workers=args.num_workers, augment=False, preproc=preproc,
     )
 
     n_classes = len(train_loader.dataset.id2label)
@@ -295,6 +318,8 @@ def main() -> None:
         freeze_backbone=True,
         unfreeze_last_n=0,
     ).to(device)
+    n_bb = sum(p.numel() for p in model.backbone.parameters())
+    print(f"Backbone params: {n_bb / 1e6:.1f} M")
 
     loss_fn = ArcFaceLoss(
         num_classes=n_classes,

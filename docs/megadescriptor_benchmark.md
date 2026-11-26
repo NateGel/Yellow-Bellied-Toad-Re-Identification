@@ -152,3 +152,30 @@ Code: `scripts/eval_megadescriptor.py` (nutzt `compare_models.load_all` und
 `fuse_eval.retrieval_metrics`, also dieselben Metrik-Funktionen wie das Paper).
 Ausgaben: `embeddings/comparison_megadescriptor_l384_{val,test}.csv`,
 `embeddings/megadescriptor_l384_config.json`.
+
+---
+
+## 6. Erweiterung: MegaDescriptor fine-getunt (gleiches Rezept wie DINOv2 + ArcFace)
+
+Damit der Vergleich nicht nur „frozen vs. fine-getunt“ ist, wird der
+MegaDescriptor-L-384 zusätzlich mit **exakt demselben Trainingsrezept** wie
+DINOv2-B fine-getunt (RGB und Maske getrennt):
+
+| Punkt | DINOv2-B + ArcFace | MegaDescriptor-L + ArcFace |
+|---|---|---|
+| Head | Linear→BN→ReLU→Linear→BN, 512-d, L2 | identisch |
+| Loss | ArcFace m = 0.5, s = 64 | identisch |
+| Sampling | PK, K = 4, Batch 64 | identisch |
+| Schedule | 5 Warm-up (Backbone frozen) + 40 Fine-Tune, Cosine | identisch |
+| Optimizer | AdamW 3e-4, Backbone-LR ×0.1, wd 1e-4 | identisch |
+| Entfrostet | letzte 6 von 12 ViT-Blöcken + Norm (≈ 43 M Param.) | letzte 6 von 24 Swin-Blöcken + Stage-4-PatchMerging + Norm (≈ 90 M Param.) |
+| Augmentierung | Flip, Affine (±5°, 2 %, 0.95–1.05), ColorJitter 0.15 | identisch |
+| Checkpoint | bestes Val-Rank-1 | identisch |
+| Input | Letterbox 518², ImageNet-Norm | `Resize((384,384))`, Norm 0.5 (wie frozen-Benchmark / Modellkarte) |
+| Stochastic Depth | 0 (timm-Default DINOv2) | auf 0 gesetzt (timm-Default Swin: 0.1–0.2) |
+
+Ausführen: `bash scripts/run_megadescriptor_ft.sh` → Zeilen
+„MegaDescriptor+ArcFace RGB/Mask“ in
+`embeddings/comparison_megadescriptor_l384_{val,test}.csv`.
+
+Ergebnisse: _noch ausstehend (Server-Lauf)._
