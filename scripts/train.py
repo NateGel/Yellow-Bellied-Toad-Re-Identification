@@ -73,6 +73,19 @@ def _device() -> str:
     return "cpu"
 
 
+def set_seed(seed: int) -> None:
+    """Seed every RNG the training touches: Python, NumPy (also used by
+    pytorch-metric-learning's MPerClassSampler via np.random), torch CPU/CUDA.
+    DataLoader workers derive their seeds from torch's RNG, so augmentations
+    are seeded as well. cuDNN/SDPA kernels are *not* forced deterministic
+    (too slow), so runs with the same seed are close but not bit-identical."""
+    import random
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
+
 # ── Evaluation helpers ────────────────────────────────────────────────────────
 
 @torch.no_grad()
@@ -238,6 +251,8 @@ def main() -> None:
     parser.add_argument("--samples-per-class", type=int, default=2,
                         help="K in PK sampling: images per identity per batch")
     # Misc
+    parser.add_argument("--seed",              type=int, default=None,
+                        help="Random seed (None = unseeded, as for the original runs)")
     parser.add_argument("--eval-every",        type=int, default=1,
                         help="Evaluate on val every N epochs")
     parser.add_argument("--save-dir",          default=str(MODELS_DIR))
@@ -253,6 +268,9 @@ def main() -> None:
     args.norm_mean = list(pp["mean"])
     args.norm_std  = list(pp["std"])
     preproc = dict(resize=args.resize, mean=args.norm_mean, std=args.norm_std)
+
+    if args.seed is not None:
+        set_seed(args.seed)
 
     device   = _device()
     save_dir = Path(args.save_dir)
@@ -274,6 +292,7 @@ def main() -> None:
     print(f"LR        : {args.lr}  backbone_factor={args.backbone_lr_factor}")
     print(f"ArcFace   : margin={args.arcface_margin}  scale={args.arcface_scale}")
     print(f"Sampling  : PK (K={args.samples_per_class})")
+    print(f"Seed      : {args.seed}")
 
     # ── Data ──────────────────────────────────────────────────────────────────
     # Build a temporary dataset to extract labels for the PK sampler

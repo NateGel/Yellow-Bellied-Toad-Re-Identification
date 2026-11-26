@@ -282,6 +282,29 @@ Checkpoints: `models/md_l384_{color,gray}/`. The benchmark table
 DINOv2+ArcFace, frozen MegaDescriptor **and** MegaDescriptor+ArcFace rows
 (no TTA, aligned query set). ~15 GB GPU memory at batch 64.
 
+### Multiple seeds + bootstrap confidence intervals
+
+`scripts/run_seeds.sh` retrains DINOv2-B and MegaDescriptor-L (RGB and mask)
+with seeds 0, 1, 2 under the identical recipe (`train.py --seed`), extracts
+no-TTA embeddings and runs `scripts/bootstrap_eval.py`. The script reports, per
+model, **mean ± SD over seeds** (training variance) and a **95 % bootstrap CI**
+(test-set variance), plus **paired differences** (e.g. Mask − RGB) with CIs.
+
+Bootstrap details: queries are resampled **by individual** (all captures of a
+toad together), stratified into known / novel individuals, with the gallery
+fixed. The same resamples are used for every model (paired). Metric
+definitions are unchanged; the full-sample values are asserted to equal
+`retrieval_metrics`.
+
+```bash
+PYTHON=.venv/bin/python bash scripts/run_seeds.sh         # ~11 h on one 48 GB GPU
+python -m scripts.bootstrap_eval --query test             # table only (any embeddings present)
+```
+
+Outputs: `models/seeds/<backbone>_<kind>_s<seed>/`,
+`embeddings/bootstrap_{val,test}.csv` (+ `_diffs.csv`), logs in `embeddings/logs/`.
+The original unseeded checkpoints (`best_model`) appear as `(orig)` reference rows.
+
 ## Hardware notes
 
 - **MPS (Apple Silicon):** `--num-workers` is forced to 0 (forked workers +
