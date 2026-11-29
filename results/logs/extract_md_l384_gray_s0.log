@@ -1,0 +1,16 @@
+Device: cuda
+Checkpoint: models/seeds/md_l384_gray_s0/best_model.pt
+  backbone=megadescriptor_l  embed_dim=512  checkpoint epoch=29  val Rank-1=0.812  EER=0.224
+Preproc: img_size=384  resize=stretch  mean=(0.5, 0.5, 0.5)  std=(0.5, 0.5, 0.5)
+Extracting [train] (gray) [md_l384_s0] — 2368 images …
+
+  → (2368, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/train_gray_md_l384_s0_*.npy
+
+Extracting [val] (gray) [md_l384_s0] — 369 images …
+
+  → (369, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/val_gray_md_l384_s0_*.npy
+
+Extracting [test] (gray) [md_l384_s0] — 544 images …
+
+  → (544, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/test_gray_md_l384_s0_*.npy
+

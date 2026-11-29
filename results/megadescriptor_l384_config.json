@@ -1,0 +1,21 @@
+{
+  "model": "BVRA/MegaDescriptor-L-384",
+  "revision": "33b3c6f4ee0c386a4126cc3dcd23843920613fa1",
+  "architecture": "swin_large_patch4_window12_384",
+  "embedding_dim": 1536,
+  "weights": "frozen, out-of-the-box (no training / fine-tuning)",
+  "preprocessing": "Resize((384,384), bilinear) -> ToTensor -> Normalize(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5))",
+  "mask_input": "binary mask replicated to 3 identical channels",
+  "tta": false,
+  "similarity": "cosine on L2-normalised embeddings (faiss IndexFlatIP)",
+  "device": "mps",
+  "versions": {
+    "python": "3.14.4",
+    "torch": "2.11.0",
+    "torchvision": "0.26.0",
+    "timm": "1.0.26",
+    "huggingface_hub": "1.11.0",
+    "faiss": "1.13.2",
+    "numpy": "2.4.4"
+  }
+}

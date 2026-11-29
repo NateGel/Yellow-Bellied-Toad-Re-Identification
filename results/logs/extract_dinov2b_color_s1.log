@@ -1,0 +1,16 @@
+Device: cuda
+Checkpoint: models/seeds/dinov2b_color_s1/best_model.pt
+  backbone=dinov2_b  embed_dim=512  checkpoint epoch=32  val Rank-1=0.851  EER=0.190
+Preproc: img_size=518  resize=letterbox  mean=(0.485, 0.456, 0.406)  std=(0.229, 0.224, 0.225)
+Extracting [train] (color) [dinov2b_s1] — 2368 images …
+
+  → (2368, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/train_color_dinov2b_s1_*.npy
+
+Extracting [val] (color) [dinov2b_s1] — 369 images …
+
+  → (369, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/val_color_dinov2b_s1_*.npy
+
+Extracting [test] (color) [dinov2b_s1] — 544 images …
+
+  → (544, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/test_color_dinov2b_s1_*.npy
+

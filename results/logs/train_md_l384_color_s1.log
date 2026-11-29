@@ -1,0 +1,209 @@
+Device    : cuda
+Backbone  : megadescriptor_l  embed_dim=512
+Kind      : color  img_size=384  resize=stretch  mean=[0.5, 0.5, 0.5]  std=[0.5, 0.5, 0.5]
+Schedule  : warm-up=5  finetune=40  unfreeze_blocks=6
+LR        : 0.0003  backbone_factor=0.1
+ArcFace   : margin=0.5  scale=64.0
+Sampling  : PK (K=4)
+Seed      : 1
+
+Train     : 2368 images, 916 individuals
+Val       : 369 images
+Backbone params: 195.2 M
+
+============================================================
+Phase 1 – warm-up  (5 epochs, backbone frozen)
+============================================================
+
+
+
+  [P1 ep   1]  loss=11.1305  Rank-1=0.184  EER=0.373  lr=2.71e-04  ← best
+
+
+
+  [P1 ep   2]  loss=4.7459  Rank-1=0.208  EER=0.384  lr=1.97e-04  ← best
+
+
+
+  [P1 ep   3]  loss=2.4101  Rank-1=0.255  EER=0.363  lr=1.04e-04  ← best
+
+
+
+  [P1 ep   4]  loss=1.1059  Rank-1=0.306  EER=0.377  lr=2.96e-05  ← best
+
+
+
+  [P1 ep   5]  loss=0.5483  Rank-1=0.314  EER=0.373  lr=1.00e-06  ← best
+
+============================================================
+Phase 2 – fine-tune  (40 epochs, last 6 blocks unfrozen)
+============================================================
+  Trainable: backbone=89,843,904  head+classifier=3,620,864
+
+
+
+  [P2 ep   1]  loss=1.6791  Rank-1=0.361  EER=0.353  lr=3.00e-04  ← best
+
+
+
+  [P2 ep   2]  loss=1.0063  Rank-1=0.388  EER=0.367  lr=2.98e-04  ← best
+
+
+
+  [P2 ep   3]  loss=0.5581  Rank-1=0.404  EER=0.352  lr=2.96e-04  ← best
+
+
+
+  [P2 ep   4]  loss=0.4061  Rank-1=0.467  EER=0.321  lr=2.93e-04  ← best
+
+
+
+  [P2 ep   5]  loss=0.3140  Rank-1=0.478  EER=0.308  lr=2.89e-04  ← best
+
+
+
+  [P2 ep   6]  loss=0.2712  Rank-1=0.498  EER=0.329  lr=2.84e-04  ← best
+
+
+
+  [P2 ep   7]  loss=0.1823  Rank-1=0.518  EER=0.322  lr=2.78e-04  ← best
+
+
+
+  [P2 ep   8]  loss=0.1391  Rank-1=0.510  EER=0.353  lr=2.71e-04
+
+
+
+  [P2 ep   9]  loss=0.1176  Rank-1=0.529  EER=0.303  lr=2.64e-04  ← best
+
+
+
+  [P2 ep  10]  loss=0.1006  Rank-1=0.549  EER=0.305  lr=2.56e-04  ← best
+
+
+
+  [P2 ep  11]  loss=0.1094  Rank-1=0.545  EER=0.328  lr=2.48e-04
+
+
+
+  [P2 ep  12]  loss=0.0932  Rank-1=0.510  EER=0.313  lr=2.38e-04
+
+
+
+  [P2 ep  13]  loss=0.0597  Rank-1=0.533  EER=0.308  lr=2.29e-04
+
+
+
+  [P2 ep  14]  loss=0.0458  Rank-1=0.545  EER=0.334  lr=2.18e-04
+
+
+
+  [P2 ep  15]  loss=0.0529  Rank-1=0.545  EER=0.279  lr=2.08e-04
+
+
+
+  [P2 ep  16]  loss=0.0274  Rank-1=0.584  EER=0.292  lr=1.97e-04  ← best
+
+
+
+  [P2 ep  17]  loss=0.0179  Rank-1=0.588  EER=0.303  lr=1.85e-04  ← best
+
+
+
+  [P2 ep  18]  loss=0.0145  Rank-1=0.588  EER=0.274  lr=1.74e-04
+
+
+
+  [P2 ep  19]  loss=0.0144  Rank-1=0.580  EER=0.275  lr=1.62e-04
+
+
+
+  [P2 ep  20]  loss=0.0111  Rank-1=0.596  EER=0.270  lr=1.50e-04  ← best
+
+
+
+  [P2 ep  21]  loss=0.0157  Rank-1=0.596  EER=0.282  lr=1.39e-04
+
+
+
+  [P2 ep  22]  loss=0.0096  Rank-1=0.584  EER=0.297  lr=1.27e-04
+
+
+
+  [P2 ep  23]  loss=0.0098  Rank-1=0.600  EER=0.280  lr=1.16e-04  ← best
+
+
+
+  [P2 ep  24]  loss=0.0090  Rank-1=0.592  EER=0.292  lr=1.04e-04
+
+
+
+  [P2 ep  25]  loss=0.0050  Rank-1=0.588  EER=0.287  lr=9.33e-05
+
+
+
+  [P2 ep  26]  loss=0.0053  Rank-1=0.588  EER=0.297  lr=8.26e-05
+
+
+
+  [P2 ep  27]  loss=0.0045  Rank-1=0.588  EER=0.309  lr=7.24e-05
+
+
+
+  [P2 ep  28]  loss=0.0022  Rank-1=0.596  EER=0.293  lr=6.26e-05
+
+
+
+  [P2 ep  29]  loss=0.0045  Rank-1=0.596  EER=0.290  lr=5.34e-05
+
+
+
+  [P2 ep  30]  loss=0.0031  Rank-1=0.600  EER=0.284  lr=4.48e-05
+
+
+
+  [P2 ep  31]  loss=0.0017  Rank-1=0.576  EER=0.295  lr=3.68e-05
+
+
+
+  [P2 ep  32]  loss=0.0108  Rank-1=0.584  EER=0.315  lr=2.96e-05
+
+
+
+  [P2 ep  33]  loss=0.0029  Rank-1=0.584  EER=0.299  lr=2.30e-05
+
+
+
+  [P2 ep  34]  loss=0.0052  Rank-1=0.584  EER=0.292  lr=1.73e-05
+
+
+
+  [P2 ep  35]  loss=0.0033  Rank-1=0.584  EER=0.280  lr=1.24e-05
+
+
+
+  [P2 ep  36]  loss=0.0068  Rank-1=0.584  EER=0.301  lr=8.32e-06
+
+
+
+  [P2 ep  37]  loss=0.0046  Rank-1=0.588  EER=0.312  lr=5.13e-06
+
+
+
+  [P2 ep  38]  loss=0.0047  Rank-1=0.584  EER=0.311  lr=2.84e-06
+
+
+
+  [P2 ep  39]  loss=0.0022  Rank-1=0.588  EER=0.301  lr=1.46e-06
+
+
+
+  [P2 ep  40]  loss=0.0006  Rank-1=0.580  EER=0.324  lr=1.00e-06
+
+============================================================
+Training complete
+  Best val Rank-1 : 0.600
+  Best val EER    : 0.280
+  best_model.pt   → models/seeds/md_l384_color_s1/best_model.pt
+  last_model.pt   → models/seeds/md_l384_color_s1/last_model.pt
+============================================================
