@@ -174,8 +174,79 @@ DINOv2-B fine-getunt (RGB und Maske getrennt):
 | Input | Letterbox 518², ImageNet-Norm | `Resize((384,384))`, Norm 0.5 (wie frozen-Benchmark / Modellkarte) |
 | Stochastic Depth | 0 (timm-Default DINOv2) | auf 0 gesetzt (timm-Default Swin: 0.1–0.2) |
 
-Ausführen: `bash scripts/run_megadescriptor_ft.sh` → Zeilen
+Ausführen (ein Lauf): `bash scripts/run_megadescriptor_ft.sh` → Zeilen
 „MegaDescriptor+ArcFace RGB/Mask“ in
 `embeddings/comparison_megadescriptor_l384_{val,test}.csv`.
 
-Ergebnisse: _noch ausstehend (Server-Lauf)._
+### Ergebnisse (3 Seeds + Bootstrap, Lauf vom 26./27.11.2026)
+
+Hinweis: Fine-Tuning war in der ursprünglichen Aufgabenstellung **nicht** vorgesehen; dies ist ein
+zusätzliches Kontrollexperiment. Die frozen-Zeilen oben bleiben die eigentliche Antwort auf Reviewer 2.
+
+Alle trainierten Modelle (DINOv2-B und MegaDescriptor, je RGB/Maske) wurden mit Seeds 0, 1, 2 neu trainiert
+(`scripts/run_seeds.sh`). Werte in %: Mittelwert ± SD über Seeds [95-%-Bootstrap-KI]. Bootstrap: 2 000
+Ziehungen der Queries nach Individuum, geschichtet nach bekannt/neu, Galerie fest, gepaart über alle Modelle
+(`scripts/bootstrap_eval.py`). „(orig)“ = ursprüngliche, ungeseedete Checkpoints.
+
+#### Test (2024)
+
+| Modell | Seeds | R1 | R5 | R10 | mAP | EER |
+|---|---:|---:|---:|---:|---:|---:|
+| DINOv2+ArcFace RGB | 3 | 67.6 ± 1.8 [60.3, 74.4] | 77.0 ± 2.1 [70.0, 83.3] | 79.6 ± 1.9 [72.6, 86.0] | 85.2 ± 1.1 [81.8, 88.2] | 24.2 ± 1.4 [20.5, 27.8] |
+| DINOv2+ArcFace Mask | 3 | 83.2 ± 0.8 [76.8, 88.9] | 90.4 ± 1.1 [85.5, 94.2] | 92.4 ± 1.1 [87.9, 95.8] | 91.9 ± 1.2 [88.4, 94.9] | 13.4 ± 0.6 [9.6, 16.7] |
+| MegaDescriptor RGB | 1 | 27.7 [19.8, 35.7] | 38.8 [29.3, 48.1] | 48.9 [40.1, 58.0] | 61.4 [53.4, 69.2] | 33.5 [28.9, 38.3] |
+| MegaDescriptor Mask | 1 | 47.9 [38.7, 56.3] | 62.8 [53.9, 71.0] | 66.0 [57.5, 74.1] | 75.2 [69.2, 80.4] | 33.4 [29.3, 38.5] |
+| MegaDescriptor+ArcFace RGB | 3 | 47.0 ± 1.7 [38.4, 55.1] | 59.2 ± 1.1 [50.5, 67.2] | 63.5 ± 1.6 [55.6, 71.2] | 74.2 ± 0.4 [69.5, 78.4] | 30.3 ± 1.4 [26.4, 34.1] |
+| MegaDescriptor+ArcFace Mask | 3 | 65.2 ± 1.3 [57.4, 72.8] | 74.1 ± 2.1 [66.5, 81.5] | 77.5 ± 2.6 [70.1, 84.5] | 84.4 ± 1.5 [80.6, 87.9] | 27.2 ± 1.5 [22.5, 31.8] |
+| DINOv2+ArcFace RGB (orig) | 1 | 70.2 [62.1, 78.1] | 81.4 [74.0, 88.0] | 84.0 [77.3, 89.9] | 84.3 [79.3, 88.6] | 22.8 [17.9, 27.7] |
+| DINOv2+ArcFace Mask (orig) | 1 | 82.4 [75.3, 88.8] | 89.9 [84.7, 94.2] | 91.5 [86.3, 95.8] | 92.5 [88.6, 95.9] | 11.6 [7.1, 15.1] |
+
+Gepaarte Differenzen Test (2024) (Pp., **fett** = 95-%-KI schließt 0 aus):
+
+| A − B | R1 | R5 | R10 | mAP | EER |
+|---|---:|---:|---:|---:|---:|
+| DINOv2+ArcFace Mask − DINOv2+ArcFace RGB | **+15.6 [+10.4, +21.1]** | **+13.5 [+8.2, +19.2]** | **+12.8 [+7.5, +18.2]** | **+6.7 [+2.6, +10.5]** | **-10.8 [-14.3, -7.5]** |
+| MegaDescriptor Mask − MegaDescriptor RGB | **+20.2 [+9.9, +29.9]** | **+23.9 [+15.9, +31.7]** | **+17.0 [+9.0, +25.1]** | **+13.9 [+3.7, +23.3]** | -0.1 [-5.7, +6.4] |
+| MegaDescriptor+ArcFace Mask − MegaDescriptor+ArcFace RGB | **+18.3 [+11.2, +25.0]** | **+14.9 [+9.4, +20.6]** | **+14.0 [+8.9, +19.4]** | **+10.2 [+5.8, +14.6]** | -3.1 [-8.2, +1.8] |
+| MegaDescriptor+ArcFace RGB − MegaDescriptor RGB | **+19.3 [+13.6, +25.1]** | **+20.4 [+13.6, +27.2]** | **+14.5 [+9.2, +19.9]** | **+12.8 [+5.1, +20.5]** | -3.1 [-8.4, +1.8] |
+| MegaDescriptor+ArcFace Mask − MegaDescriptor Mask | **+17.4 [+11.2, +23.9]** | **+11.3 [+5.8, +17.1]** | **+11.5 [+6.4, +17.2]** | **+9.1 [+4.1, +14.3]** | **-6.2 [-11.8, -1.7]** |
+| MegaDescriptor+ArcFace RGB − DINOv2+ArcFace RGB | **-20.6 [-26.2, -14.9]** | **-17.7 [-23.1, -12.7]** | **-16.1 [-20.9, -11.5]** | **-11.0 [-15.2, -7.1]** | **+6.1 [+1.9, +10.1]** |
+| MegaDescriptor+ArcFace Mask − DINOv2+ArcFace Mask | **-17.9 [-23.2, -12.8]** | **-16.3 [-22.3, -10.9]** | **-14.9 [-20.6, -9.5]** | **-7.5 [-11.2, -3.6]** | **+13.8 [+10.0, +17.8]** |
+
+#### Validation (2023)
+
+| Modell | Seeds | R1 | R5 | R10 | mAP | EER |
+|---|---:|---:|---:|---:|---:|---:|
+| DINOv2+ArcFace RGB | 3 | 85.0 ± 0.2 [80.5, 88.9] | 91.1 ± 0.6 [87.5, 94.3] | 92.3 ± 0.9 [89.0, 95.3] | 90.6 ± 0.4 [88.4, 92.6] | 19.9 ± 1.0 [15.5, 22.9] |
+| DINOv2+ArcFace Mask | 3 | 93.6 ± 0.6 [89.9, 96.5] | 96.9 ± 0.4 [94.6, 98.7] | 98.2 ± 0.5 [96.6, 99.4] | 95.5 ± 0.7 [93.2, 97.3] | 6.8 ± 0.0 [4.6, 9.5] |
+| MegaDescriptor RGB | 1 | 36.5 [29.9, 42.9] | 53.7 [46.8, 60.4] | 61.2 [54.3, 67.9] | 65.9 [60.4, 71.1] | 38.6 [32.4, 44.7] |
+| MegaDescriptor Mask | 1 | 55.3 [47.5, 62.3] | 72.5 [66.2, 78.5] | 79.2 [73.3, 84.7] | 72.0 [67.3, 76.3] | 36.3 [29.9, 42.7] |
+| MegaDescriptor+ArcFace RGB | 3 | 62.2 ± 2.9 [56.3, 68.0] | 74.5 ± 2.4 [68.6, 79.9] | 78.7 ± 1.5 [73.3, 83.6] | 78.1 ± 0.7 [75.1, 80.9] | 29.6 ± 2.8 [24.9, 33.8] |
+| MegaDescriptor+ArcFace Mask | 3 | 81.3 ± 0.2 [75.8, 86.3] | 88.5 ± 0.6 [84.1, 92.3] | 90.5 ± 0.9 [86.4, 93.9] | 87.7 ± 0.8 [84.8, 90.3] | 22.7 ± 0.6 [18.7, 27.4] |
+| DINOv2+ArcFace RGB (orig) | 1 | 86.7 [81.8, 91.4] | 92.9 [88.9, 96.1] | 94.1 [90.7, 97.0] | 91.6 [88.5, 94.4] | 17.6 [12.9, 21.8] |
+| DINOv2+ArcFace Mask (orig) | 1 | 95.3 [92.1, 97.8] | 97.3 [94.7, 99.2] | 98.4 [96.2, 100.0] | 96.8 [95.1, 98.4] | 5.2 [2.8, 7.8] |
+
+Gepaarte Differenzen Validation (2023) (Pp., **fett** = 95-%-KI schließt 0 aus):
+
+| A − B | R1 | R5 | R10 | mAP | EER |
+|---|---:|---:|---:|---:|---:|
+| DINOv2+ArcFace Mask − DINOv2+ArcFace RGB | **+8.6 [+5.6, +12.0]** | **+5.8 [+3.4, +8.5]** | **+5.9 [+3.5, +8.6]** | **+4.9 [+2.6, +7.1]** | **-13.0 [-15.6, -9.0]** |
+| MegaDescriptor Mask − MegaDescriptor RGB | **+18.8 [+10.9, +27.1]** | **+18.8 [+11.9, +25.4]** | **+18.0 [+11.6, +24.7]** | +6.1 [-0.8, +12.7] | -2.3 [-10.3, +5.7] |
+| MegaDescriptor+ArcFace Mask − MegaDescriptor+ArcFace RGB | **+19.1 [+12.9, +25.4]** | **+14.0 [+9.2, +19.1]** | **+11.8 [+7.6, +16.3]** | **+9.6 [+5.7, +13.4]** | **-6.9 [-11.5, -1.3]** |
+| MegaDescriptor+ArcFace RGB − MegaDescriptor RGB | **+25.8 [+20.1, +31.7]** | **+20.8 [+16.1, +25.7]** | **+17.5 [+13.1, +22.0]** | **+12.2 [+7.1, +17.7]** | **-9.0 [-15.1, -3.5]** |
+| MegaDescriptor+ArcFace Mask − MegaDescriptor Mask | **+26.0 [+20.5, +31.9]** | **+15.9 [+11.3, +20.8]** | **+11.2 [+7.1, +15.9]** | **+15.7 [+12.0, +19.9]** | **-13.6 [-20.3, -6.8]** |
+| MegaDescriptor+ArcFace RGB − DINOv2+ArcFace RGB | **-22.7 [-27.7, -18.1]** | **-16.6 [-21.1, -12.4]** | **-13.6 [-17.7, -10.1]** | **-12.5 [-15.7, -9.3]** | **+9.7 [+5.6, +14.4]** |
+| MegaDescriptor+ArcFace Mask − DINOv2+ArcFace Mask | **-12.3 [-16.7, -8.4]** | **-8.4 [-12.0, -5.2]** | **-7.7 [-11.2, -4.7]** | **-7.8 [-10.0, -5.6]** | **+15.8 [+12.0, +19.9]** |
+
+**Einschätzung**
+
+- Maske > RGB ist bei allen drei Modellen für Rank-1/5/10 signifikant (Test Rank-1: +15.6 / +20.2 / +18.3 Pp.),
+  also weder ein Artefakt des DINOv2-Trainings noch eine Folge des fehlenden Fine-Tunings.
+- Fine-Tuning hebt MegaDescriptor um +17 bis +19 Pp. Rank-1 (Test), er bleibt aber signifikant hinter
+  DINOv2-B + ArcFace. Einschränkung: Hyperparameter wurden für DINOv2 gewählt, nicht für MegaDescriptor.
+- Die Seed-Streuung ist klein (SD meist 0.5–2 Pp.), die Bootstrap-KIs sind breit (Test Rank-1 ca. ±6–8 Pp.,
+  nur 107 bekannte Test-Individuen).
+- Die Originalmodelle liegen im Bereich der Neutrainings. Die Paper-Werte für DINOv2 RGB (77.6 / 60.1)
+  reproduziert keiner der Läufe (orig 86.7 / 70.2, Neutrainings 85.0 / 67.6) – Herkunft klären.
+
+Zusammenfassung für die Betreuung: `docs/MegaDescriptor_FineTuning_Seeds_Bootstrap.pdf`.
