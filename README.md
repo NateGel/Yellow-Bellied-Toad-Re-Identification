@@ -305,6 +305,19 @@ Outputs: `models/seeds/<backbone>_<kind>_s<seed>/`,
 `embeddings/bootstrap_{val,test}.csv` (+ `_diffs.csv`), logs in `embeddings/logs/`.
 The original unseeded checkpoints (`best_model`) appear as `(orig)` reference rows.
 
+### Paper figures and tables
+
+```bash
+python -m scripts.make_paper_figures   # → figures/Fig_{Retrieval_Comparison,CMC_Color_Mask,Similarity_Score_Dist}.png
+python -m scripts.make_paper_tables    # → results/paper_tables.{md,tex}
+```
+
+Both read the same sources — `results/bootstrap_{val,test}.csv` (mean over seeds 0–2)
+and `results/comparison_{val,test}_notta.csv` (single-run dual-branch rows) — so
+tables and figures always match; `make_paper_figures` also re-checks its CMC/EER
+values against the tables. The embeddings behind them are archived in
+`results/embeddings/` (copy them to `embeddings/` to regenerate without training).
+
 ## Hardware notes
 
 - **MPS (Apple Silicon):** `--num-workers` is forced to 0 (forked workers +

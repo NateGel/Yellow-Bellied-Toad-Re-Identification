@@ -1,4 +1,4 @@
-################ dinov2b_color_s0  (2026-11-26 13:52:00) ################
+################ dinov2b_color_s0  (2026-12-01 14:04:11) ################
 Device    : cuda
 Backbone  : dinov2_b  embed_dim=512
 Kind      : color  img_size=518  resize=letterbox  mean=[0.485, 0.456, 0.406]  std=[0.229, 0.224, 0.225]
@@ -43,174 +43,174 @@ Phase 2 – fine-tune  (40 epochs, last 6 blocks unfrozen)
 
 
 
-  [P2 ep   1]  loss=6.6782  Rank-1=0.173  EER=0.409  lr=3.00e-04  ← best
+  [P2 ep   1]  loss=6.6644  Rank-1=0.141  EER=0.439  lr=3.00e-04  ← best
 
 
 
-  [P2 ep   2]  loss=4.4367  Rank-1=0.247  EER=0.425  lr=2.98e-04  ← best
+  [P2 ep   2]  loss=4.4709  Rank-1=0.220  EER=0.400  lr=2.98e-04  ← best
 
 
 
-  [P2 ep   3]  loss=2.7003  Rank-1=0.333  EER=0.391  lr=2.96e-04  ← best
+  [P2 ep   3]  loss=2.7332  Rank-1=0.282  EER=0.401  lr=2.96e-04  ← best
 
 
 
-  [P2 ep   4]  loss=1.6001  Rank-1=0.380  EER=0.371  lr=2.93e-04  ← best
+  [P2 ep   4]  loss=1.6290  Rank-1=0.345  EER=0.401  lr=2.93e-04  ← best
 
 
 
-  [P2 ep   5]  loss=0.8689  Rank-1=0.451  EER=0.322  lr=2.89e-04  ← best
+  [P2 ep   5]  loss=0.8940  Rank-1=0.435  EER=0.353  lr=2.89e-04  ← best
 
 
 
-  [P2 ep   6]  loss=0.5405  Rank-1=0.522  EER=0.350  lr=2.84e-04  ← best
+  [P2 ep   6]  loss=0.5151  Rank-1=0.557  EER=0.319  lr=2.84e-04  ← best
 
 
 
-  [P2 ep   7]  loss=0.3245  Rank-1=0.588  EER=0.347  lr=2.78e-04  ← best
+  [P2 ep   7]  loss=0.3441  Rank-1=0.612  EER=0.322  lr=2.78e-04  ← best
 
 
 
-  [P2 ep   8]  loss=0.2280  Rank-1=0.643  EER=0.327  lr=2.71e-04  ← best
+  [P2 ep   8]  loss=0.2526  Rank-1=0.663  EER=0.321  lr=2.71e-04  ← best
 
 
 
-  [P2 ep   9]  loss=0.1802  Rank-1=0.682  EER=0.314  lr=2.64e-04  ← best
+  [P2 ep   9]  loss=0.1853  Rank-1=0.616  EER=0.319  lr=2.64e-04
 
 
 
-  [P2 ep  10]  loss=0.1141  Rank-1=0.706  EER=0.309  lr=2.56e-04  ← best
+  [P2 ep  10]  loss=0.1170  Rank-1=0.667  EER=0.252  lr=2.56e-04  ← best
 
 
 
-  [P2 ep  11]  loss=0.0828  Rank-1=0.749  EER=0.227  lr=2.48e-04  ← best
+  [P2 ep  11]  loss=0.0819  Rank-1=0.722  EER=0.320  lr=2.48e-04  ← best
 
 
 
-  [P2 ep  12]  loss=0.0590  Rank-1=0.694  EER=0.330  lr=2.38e-04
+  [P2 ep  12]  loss=0.0674  Rank-1=0.643  EER=0.302  lr=2.38e-04
 
 
 
-  [P2 ep  13]  loss=0.0502  Rank-1=0.765  EER=0.261  lr=2.29e-04  ← best
+  [P2 ep  13]  loss=0.0469  Rank-1=0.745  EER=0.276  lr=2.29e-04  ← best
 
 
 
-  [P2 ep  14]  loss=0.0446  Rank-1=0.769  EER=0.203  lr=2.18e-04  ← best
+  [P2 ep  14]  loss=0.0332  Rank-1=0.753  EER=0.202  lr=2.18e-04  ← best
 
 
 
-  [P2 ep  15]  loss=0.0213  Rank-1=0.769  EER=0.237  lr=2.08e-04
+  [P2 ep  15]  loss=0.0217  Rank-1=0.753  EER=0.240  lr=2.08e-04
 
 
 
-  [P2 ep  16]  loss=0.0090  Rank-1=0.773  EER=0.196  lr=1.97e-04  ← best
+  [P2 ep  16]  loss=0.0175  Rank-1=0.788  EER=0.232  lr=1.97e-04  ← best
 
 
 
-  [P2 ep  17]  loss=0.0223  Rank-1=0.800  EER=0.225  lr=1.85e-04  ← best
+  [P2 ep  17]  loss=0.0074  Rank-1=0.800  EER=0.239  lr=1.85e-04  ← best
 
 
 
-  [P2 ep  18]  loss=0.0126  Rank-1=0.820  EER=0.220  lr=1.74e-04  ← best
+  [P2 ep  18]  loss=0.0197  Rank-1=0.808  EER=0.213  lr=1.74e-04  ← best
 
 
 
-  [P2 ep  19]  loss=0.0086  Rank-1=0.824  EER=0.221  lr=1.62e-04  ← best
+  [P2 ep  19]  loss=0.0050  Rank-1=0.816  EER=0.215  lr=1.62e-04  ← best
 
 
 
-  [P2 ep  20]  loss=0.0062  Rank-1=0.816  EER=0.193  lr=1.50e-04
+  [P2 ep  20]  loss=0.0024  Rank-1=0.816  EER=0.190  lr=1.50e-04
 
 
 
-  [P2 ep  21]  loss=0.0017  Rank-1=0.831  EER=0.205  lr=1.39e-04  ← best
+  [P2 ep  21]  loss=0.0035  Rank-1=0.812  EER=0.200  lr=1.39e-04
 
 
 
-  [P2 ep  22]  loss=0.0015  Rank-1=0.812  EER=0.190  lr=1.27e-04
+  [P2 ep  22]  loss=0.0009  Rank-1=0.820  EER=0.178  lr=1.27e-04  ← best
 
 
 
-  [P2 ep  23]  loss=0.0046  Rank-1=0.820  EER=0.210  lr=1.16e-04
+  [P2 ep  23]  loss=0.0032  Rank-1=0.812  EER=0.194  lr=1.16e-04
 
 
 
-  [P2 ep  24]  loss=0.0006  Rank-1=0.835  EER=0.188  lr=1.04e-04  ← best
+  [P2 ep  24]  loss=0.0011  Rank-1=0.827  EER=0.175  lr=1.04e-04  ← best
 
 
 
-  [P2 ep  25]  loss=0.0019  Rank-1=0.824  EER=0.195  lr=9.33e-05
+  [P2 ep  25]  loss=0.0002  Rank-1=0.831  EER=0.193  lr=9.33e-05  ← best
 
 
 
-  [P2 ep  26]  loss=0.0015  Rank-1=0.824  EER=0.216  lr=8.26e-05
+  [P2 ep  26]  loss=0.0006  Rank-1=0.835  EER=0.188  lr=8.26e-05  ← best
 
 
 
-  [P2 ep  27]  loss=0.0069  Rank-1=0.839  EER=0.210  lr=7.24e-05  ← best
+  [P2 ep  27]  loss=0.0049  Rank-1=0.816  EER=0.206  lr=7.24e-05
 
 
 
-  [P2 ep  28]  loss=0.0012  Rank-1=0.839  EER=0.190  lr=6.26e-05
+  [P2 ep  28]  loss=0.0054  Rank-1=0.835  EER=0.190  lr=6.26e-05
 
 
 
-  [P2 ep  29]  loss=0.0034  Rank-1=0.839  EER=0.191  lr=5.34e-05
+  [P2 ep  29]  loss=0.0011  Rank-1=0.824  EER=0.193  lr=5.34e-05
 
 
 
-  [P2 ep  30]  loss=0.0005  Rank-1=0.843  EER=0.192  lr=4.48e-05  ← best
+  [P2 ep  30]  loss=0.0011  Rank-1=0.820  EER=0.199  lr=4.48e-05
 
 
 
-  [P2 ep  31]  loss=0.0024  Rank-1=0.847  EER=0.202  lr=3.68e-05  ← best
+  [P2 ep  31]  loss=0.0005  Rank-1=0.835  EER=0.186  lr=3.68e-05
 
 
 
-  [P2 ep  32]  loss=0.0007  Rank-1=0.839  EER=0.191  lr=2.96e-05
+  [P2 ep  32]  loss=0.0029  Rank-1=0.827  EER=0.189  lr=2.96e-05
 
 
 
-  [P2 ep  33]  loss=0.0004  Rank-1=0.851  EER=0.210  lr=2.30e-05  ← best
+  [P2 ep  33]  loss=0.0003  Rank-1=0.831  EER=0.175  lr=2.30e-05
 
 
 
-  [P2 ep  34]  loss=0.0018  Rank-1=0.851  EER=0.193  lr=1.73e-05
+  [P2 ep  34]  loss=0.0013  Rank-1=0.835  EER=0.175  lr=1.73e-05
 
 
 
-  [P2 ep  35]  loss=0.0014  Rank-1=0.843  EER=0.204  lr=1.24e-05
+  [P2 ep  35]  loss=0.0028  Rank-1=0.824  EER=0.175  lr=1.24e-05
 
 
 
-  [P2 ep  36]  loss=0.0009  Rank-1=0.843  EER=0.179  lr=8.32e-06
+  [P2 ep  36]  loss=0.0009  Rank-1=0.839  EER=0.199  lr=8.32e-06  ← best
 
 
 
-  [P2 ep  37]  loss=0.0023  Rank-1=0.851  EER=0.217  lr=5.13e-06
+  [P2 ep  37]  loss=0.0022  Rank-1=0.824  EER=0.186  lr=5.13e-06
 
 
 
-  [P2 ep  38]  loss=0.0015  Rank-1=0.847  EER=0.197  lr=2.84e-06
+  [P2 ep  38]  loss=0.0015  Rank-1=0.843  EER=0.184  lr=2.84e-06  ← best
 
 
 
-  [P2 ep  39]  loss=0.0052  Rank-1=0.847  EER=0.189  lr=1.46e-06
+  [P2 ep  39]  loss=0.0015  Rank-1=0.824  EER=0.199  lr=1.46e-06
 
 
 
-  [P2 ep  40]  loss=0.0013  Rank-1=0.839  EER=0.213  lr=1.00e-06
+  [P2 ep  40]  loss=0.0024  Rank-1=0.827  EER=0.178  lr=1.00e-06
 
 ============================================================
 Training complete
-  Best val Rank-1 : 0.851
-  Best val EER    : 0.210
+  Best val Rank-1 : 0.843
+  Best val EER    : 0.184
   best_model.pt   → models/seeds/dinov2b_color_s0/best_model.pt
   last_model.pt   → models/seeds/dinov2b_color_s0/last_model.pt
 ============================================================
 Device: cuda
 Checkpoint: models/seeds/dinov2b_color_s0/best_model.pt
-  backbone=dinov2_b  embed_dim=512  checkpoint epoch=38  val Rank-1=0.851  EER=0.210
+  backbone=dinov2_b  embed_dim=512  checkpoint epoch=43  val Rank-1=0.843  EER=0.184
 Preproc: img_size=518  resize=letterbox  mean=(0.485, 0.456, 0.406)  std=(0.229, 0.224, 0.225)
 Extracting [train] (color) [dinov2b_s0] — 2368 images …
 
@@ -224,7 +224,7 @@ Extracting [test] (color) [dinov2b_s0] — 544 images …
 
   → (544, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/test_color_dinov2b_s0_*.npy
 
-################ dinov2b_gray_s0  (2026-11-26 15:24:26) ################
+################ dinov2b_gray_s0  (2026-12-01 15:37:03) ################
 Device    : cuda
 Backbone  : dinov2_b  embed_dim=512
 Kind      : gray  img_size=518  resize=letterbox  mean=[0.485, 0.456, 0.406]  std=[0.229, 0.224, 0.225]
@@ -273,170 +273,170 @@ Phase 2 – fine-tune  (40 epochs, last 6 blocks unfrozen)
 
 
 
-  [P2 ep   2]  loss=6.3228  Rank-1=0.455  EER=0.393  lr=2.98e-04  ← best
+  [P2 ep   2]  loss=6.3204  Rank-1=0.471  EER=0.398  lr=2.98e-04  ← best
 
 
 
-  [P2 ep   3]  loss=4.4310  Rank-1=0.635  EER=0.387  lr=2.96e-04  ← best
+  [P2 ep   3]  loss=4.4280  Rank-1=0.643  EER=0.380  lr=2.96e-04  ← best
 
 
 
-  [P2 ep   4]  loss=2.7588  Rank-1=0.784  EER=0.222  lr=2.93e-04  ← best
+  [P2 ep   4]  loss=2.7439  Rank-1=0.800  EER=0.237  lr=2.93e-04  ← best
 
 
 
-  [P2 ep   5]  loss=1.5120  Rank-1=0.812  EER=0.214  lr=2.89e-04  ← best
+  [P2 ep   5]  loss=1.4796  Rank-1=0.800  EER=0.242  lr=2.89e-04
 
 
 
-  [P2 ep   6]  loss=0.7286  Rank-1=0.851  EER=0.213  lr=2.84e-04  ← best
+  [P2 ep   6]  loss=0.7496  Rank-1=0.847  EER=0.238  lr=2.84e-04  ← best
 
 
 
-  [P2 ep   7]  loss=0.4837  Rank-1=0.910  EER=0.141  lr=2.78e-04  ← best
+  [P2 ep   7]  loss=0.5033  Rank-1=0.890  EER=0.161  lr=2.78e-04  ← best
 
 
 
-  [P2 ep   8]  loss=0.3177  Rank-1=0.878  EER=0.157  lr=2.71e-04
+  [P2 ep   8]  loss=0.3317  Rank-1=0.894  EER=0.139  lr=2.71e-04  ← best
 
 
 
-  [P2 ep   9]  loss=0.2186  Rank-1=0.910  EER=0.116  lr=2.64e-04
+  [P2 ep   9]  loss=0.2146  Rank-1=0.902  EER=0.145  lr=2.64e-04  ← best
 
 
 
-  [P2 ep  10]  loss=0.1758  Rank-1=0.906  EER=0.094  lr=2.56e-04
+  [P2 ep  10]  loss=0.1684  Rank-1=0.914  EER=0.104  lr=2.56e-04  ← best
 
 
 
-  [P2 ep  11]  loss=0.0989  Rank-1=0.929  EER=0.099  lr=2.48e-04  ← best
+  [P2 ep  11]  loss=0.0992  Rank-1=0.918  EER=0.091  lr=2.48e-04  ← best
 
 
 
-  [P2 ep  12]  loss=0.0587  Rank-1=0.910  EER=0.087  lr=2.38e-04
+  [P2 ep  12]  loss=0.0923  Rank-1=0.918  EER=0.095  lr=2.38e-04
 
 
 
-  [P2 ep  13]  loss=0.0656  Rank-1=0.925  EER=0.095  lr=2.29e-04
+  [P2 ep  13]  loss=0.0691  Rank-1=0.918  EER=0.116  lr=2.29e-04
 
 
 
-  [P2 ep  14]  loss=0.0443  Rank-1=0.925  EER=0.085  lr=2.18e-04
+  [P2 ep  14]  loss=0.0570  Rank-1=0.925  EER=0.097  lr=2.18e-04  ← best
 
 
 
-  [P2 ep  15]  loss=0.0608  Rank-1=0.925  EER=0.066  lr=2.08e-04
+  [P2 ep  15]  loss=0.0547  Rank-1=0.925  EER=0.074  lr=2.08e-04
 
 
 
-  [P2 ep  16]  loss=0.0258  Rank-1=0.922  EER=0.081  lr=1.97e-04
+  [P2 ep  16]  loss=0.0232  Rank-1=0.929  EER=0.079  lr=1.97e-04  ← best
 
 
 
-  [P2 ep  17]  loss=0.0134  Rank-1=0.929  EER=0.075  lr=1.85e-04
+  [P2 ep  17]  loss=0.0237  Rank-1=0.929  EER=0.074  lr=1.85e-04
 
 
 
-  [P2 ep  18]  loss=0.0116  Rank-1=0.925  EER=0.077  lr=1.74e-04
+  [P2 ep  18]  loss=0.0227  Rank-1=0.945  EER=0.064  lr=1.74e-04  ← best
 
 
 
-  [P2 ep  19]  loss=0.0179  Rank-1=0.918  EER=0.077  lr=1.62e-04
+  [P2 ep  19]  loss=0.0214  Rank-1=0.941  EER=0.079  lr=1.62e-04
 
 
 
-  [P2 ep  20]  loss=0.0057  Rank-1=0.918  EER=0.078  lr=1.50e-04
+  [P2 ep  20]  loss=0.0046  Rank-1=0.945  EER=0.064  lr=1.50e-04
 
 
 
-  [P2 ep  21]  loss=0.0084  Rank-1=0.922  EER=0.075  lr=1.39e-04
+  [P2 ep  21]  loss=0.0138  Rank-1=0.937  EER=0.064  lr=1.39e-04
 
 
 
-  [P2 ep  22]  loss=0.0006  Rank-1=0.922  EER=0.079  lr=1.27e-04
+  [P2 ep  22]  loss=0.0039  Rank-1=0.929  EER=0.068  lr=1.27e-04
 
 
 
-  [P2 ep  23]  loss=0.0007  Rank-1=0.922  EER=0.089  lr=1.16e-04
+  [P2 ep  23]  loss=0.0011  Rank-1=0.941  EER=0.071  lr=1.16e-04
 
 
 
-  [P2 ep  24]  loss=0.0007  Rank-1=0.925  EER=0.070  lr=1.04e-04
+  [P2 ep  24]  loss=0.0039  Rank-1=0.933  EER=0.060  lr=1.04e-04
 
 
 
-  [P2 ep  25]  loss=0.0038  Rank-1=0.925  EER=0.070  lr=9.33e-05
+  [P2 ep  25]  loss=0.0033  Rank-1=0.933  EER=0.058  lr=9.33e-05
 
 
 
-  [P2 ep  26]  loss=0.0019  Rank-1=0.925  EER=0.072  lr=8.26e-05
+  [P2 ep  26]  loss=0.0038  Rank-1=0.937  EER=0.058  lr=8.26e-05
 
 
 
-  [P2 ep  27]  loss=0.0013  Rank-1=0.929  EER=0.070  lr=7.24e-05
+  [P2 ep  27]  loss=0.0038  Rank-1=0.937  EER=0.063  lr=7.24e-05
 
 
 
-  [P2 ep  28]  loss=0.0009  Rank-1=0.929  EER=0.079  lr=6.26e-05
+  [P2 ep  28]  loss=0.0012  Rank-1=0.941  EER=0.054  lr=6.26e-05
 
 
 
-  [P2 ep  29]  loss=0.0014  Rank-1=0.929  EER=0.070  lr=5.34e-05
+  [P2 ep  29]  loss=0.0011  Rank-1=0.937  EER=0.062  lr=5.34e-05
 
 
 
-  [P2 ep  30]  loss=0.0030  Rank-1=0.929  EER=0.085  lr=4.48e-05
+  [P2 ep  30]  loss=0.0013  Rank-1=0.937  EER=0.066  lr=4.48e-05
 
 
 
-  [P2 ep  31]  loss=0.0025  Rank-1=0.929  EER=0.068  lr=3.68e-05
+  [P2 ep  31]  loss=0.0015  Rank-1=0.929  EER=0.064  lr=3.68e-05
 
 
 
-  [P2 ep  32]  loss=0.0005  Rank-1=0.933  EER=0.071  lr=2.96e-05  ← best
+  [P2 ep  32]  loss=0.0006  Rank-1=0.933  EER=0.058  lr=2.96e-05
 
 
 
-  [P2 ep  33]  loss=0.0020  Rank-1=0.929  EER=0.068  lr=2.30e-05
+  [P2 ep  33]  loss=0.0008  Rank-1=0.933  EER=0.060  lr=2.30e-05
 
 
 
-  [P2 ep  34]  loss=0.0027  Rank-1=0.937  EER=0.068  lr=1.73e-05  ← best
+  [P2 ep  34]  loss=0.0052  Rank-1=0.933  EER=0.056  lr=1.73e-05
 
 
 
-  [P2 ep  35]  loss=0.0010  Rank-1=0.933  EER=0.066  lr=1.24e-05
+  [P2 ep  35]  loss=0.0009  Rank-1=0.937  EER=0.058  lr=1.24e-05
 
 
 
-  [P2 ep  36]  loss=0.0021  Rank-1=0.925  EER=0.066  lr=8.32e-06
+  [P2 ep  36]  loss=0.0017  Rank-1=0.937  EER=0.058  lr=8.32e-06
 
 
 
-  [P2 ep  37]  loss=0.0019  Rank-1=0.929  EER=0.077  lr=5.13e-06
+  [P2 ep  37]  loss=0.0055  Rank-1=0.937  EER=0.060  lr=5.13e-06
 
 
 
-  [P2 ep  38]  loss=0.0013  Rank-1=0.933  EER=0.075  lr=2.84e-06
+  [P2 ep  38]  loss=0.0007  Rank-1=0.937  EER=0.064  lr=2.84e-06
 
 
 
-  [P2 ep  39]  loss=0.0022  Rank-1=0.933  EER=0.070  lr=1.46e-06
+  [P2 ep  39]  loss=0.0036  Rank-1=0.937  EER=0.062  lr=1.46e-06
 
 
 
-  [P2 ep  40]  loss=0.0019  Rank-1=0.925  EER=0.070  lr=1.00e-06
+  [P2 ep  40]  loss=0.0037  Rank-1=0.933  EER=0.062  lr=1.00e-06
 
 ============================================================
 Training complete
-  Best val Rank-1 : 0.937
-  Best val EER    : 0.068
+  Best val Rank-1 : 0.945
+  Best val EER    : 0.064
   best_model.pt   → models/seeds/dinov2b_gray_s0/best_model.pt
   last_model.pt   → models/seeds/dinov2b_gray_s0/last_model.pt
 ============================================================
 Device: cuda
 Checkpoint: models/seeds/dinov2b_gray_s0/best_model.pt
-  backbone=dinov2_b  embed_dim=512  checkpoint epoch=39  val Rank-1=0.937  EER=0.068
+  backbone=dinov2_b  embed_dim=512  checkpoint epoch=23  val Rank-1=0.945  EER=0.064
 Preproc: img_size=518  resize=letterbox  mean=(0.485, 0.456, 0.406)  std=(0.229, 0.224, 0.225)
 Extracting [train] (gray) [dinov2b_s0] — 2368 images …
 
@@ -450,7 +450,7 @@ Extracting [test] (gray) [dinov2b_s0] — 544 images …
 
   → (544, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/test_gray_dinov2b_s0_*.npy
 
-################ md_l384_color_s0  (2026-11-26 16:56:21) ################
+################ md_l384_color_s0  (2026-12-01 17:08:58) ################
 Device    : cuda
 Backbone  : megadescriptor_l  embed_dim=512
 Kind      : color  img_size=384  resize=stretch  mean=[0.5, 0.5, 0.5]  std=[0.5, 0.5, 0.5]
@@ -676,7 +676,7 @@ Extracting [test] (color) [md_l384_s0] — 544 images …
 
   → (544, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/test_color_md_l384_s0_*.npy
 
-################ md_l384_gray_s0  (2026-11-26 18:02:13) ################
+################ md_l384_gray_s0  (2026-12-01 18:17:52) ################
 Device    : cuda
 Backbone  : megadescriptor_l  embed_dim=512
 Kind      : gray  img_size=384  resize=stretch  mean=[0.5, 0.5, 0.5]  std=[0.5, 0.5, 0.5]
@@ -908,8 +908,8 @@ Extracting [test] (gray) [md_l384_s0] — 544 images …
     mean over seeds ± SD over seeds [95 % bootstrap CI], in %
 
   model                         seeds  R1                      R5                      R10                     mAP                     EER                     
-  DINOv2+ArcFace RGB                1   85.1      [80.0, 89.8]  91.0      [86.9, 94.5]  91.8      [87.7, 95.1]  90.9      [88.5, 93.4]  21.0      [14.5, 25.0] 
-  DINOv2+ArcFace Mask               1   93.7      [89.8, 96.9]  97.3      [94.6, 99.2]  98.4      [96.7, 99.6]  95.5      [92.9, 97.6]   6.8      [ 4.3, 10.2] 
+  DINOv2+ArcFace RGB                1   84.3      [78.9, 89.3]  89.4      [84.9, 93.5]  91.0      [86.8, 94.6]  89.6      [86.7, 92.3]  18.4      [13.9, 23.7] 
+  DINOv2+ArcFace Mask               1   94.5      [91.0, 97.4]  97.3      [95.0, 99.2]  98.0      [96.1, 99.6]  96.2      [93.9, 98.2]   6.4      [ 3.9,  9.8] 
   MegaDescriptor RGB                1   36.5      [29.9, 42.9]  53.7      [46.8, 60.4]  61.2      [54.3, 67.9]  65.9      [60.4, 71.1]  38.6      [32.4, 44.7] 
   MegaDescriptor Mask               1   55.3      [47.5, 62.3]  72.5      [66.2, 78.5]  79.2      [73.3, 84.7]  72.0      [67.3, 76.3]  36.3      [29.9, 42.7] 
   MegaDescriptor+ArcFace RGB        1   61.2      [54.9, 67.4]  73.3      [67.1, 79.2]  77.6      [71.5, 83.4]  78.6      [74.7, 82.1]  28.0      [22.5, 34.4] 
@@ -919,15 +919,15 @@ Extracting [test] (gray) [md_l384_s0] — 544 images …
 
   Paired differences A − B (pp) [95 % CI]   * = CI excludes 0
   DINOv2+ArcFace Mask − DINOv2+ArcFace RGB
-    R1:  +8.6 [ +4.2,+13.3]*  R5:  +6.3 [ +3.6, +9.4]*  R10:  +6.7 [ +3.8,+10.3]*  mAP:  +4.6 [ +1.1, +7.8]*  EER: -14.2 [-17.7, -7.8]*
+    R1: +10.2 [ +6.2,+14.8]*  R5:  +7.8 [ +4.2,+11.9]*  R10:  +7.1 [ +3.9,+10.7]*  mAP:  +6.6 [ +3.8, +9.5]*  EER: -11.9 [-16.9, -7.3]*
   MegaDescriptor Mask − MegaDescriptor RGB
     R1: +18.8 [+10.9,+27.1]*  R5: +18.8 [+11.9,+25.4]*  R10: +18.0 [+11.6,+24.7]*  mAP:  +6.1 [ -0.8,+12.7]   EER:  -2.3 [-10.3, +5.7] 
   MegaDescriptor+ArcFace Mask − MegaDescriptor+ArcFace RGB
     R1: +20.0 [+12.7,+27.3]*  R5: +15.7 [+10.5,+21.3]*  R10: +13.3 [ +8.5,+18.9]*  mAP:  +9.3 [ +4.4,+14.1]*  EER:  -5.6 [-12.5, +0.3] 
   MegaDescriptor+ArcFace RGB − DINOv2+ArcFace RGB
-    R1: -23.9 [-29.7,-18.6]*  R5: -17.6 [-23.0,-12.4]*  R10: -14.1 [-19.6, -9.3]*  mAP: -12.4 [-16.7, -8.1]*  EER:  +6.9 [ +1.4,+15.7]*
+    R1: -23.1 [-29.6,-16.9]*  R5: -16.1 [-22.0,-10.4]*  R10: -13.3 [-18.8, -8.4]*  mAP: -11.1 [-15.7, -6.3]*  EER:  +9.6 [ +3.0,+16.4]*
   MegaDescriptor+ArcFace Mask − DINOv2+ArcFace Mask
-    R1: -12.5 [-17.7, -7.8]*  R5:  -8.2 [-12.3, -4.6]*  R10:  -7.5 [-11.1, -4.1]*  mAP:  -7.6 [-10.4, -4.8]*  EER: +15.6 [ +9.8,+19.9]*
+    R1: -13.3 [-18.1, -8.9]*  R5:  -8.2 [-12.4, -4.6]*  R10:  -7.1 [-10.5, -4.0]*  mAP:  -8.3 [-11.2, -5.5]*  EER: +15.9 [+10.8,+20.6]*
   MegaDescriptor+ArcFace RGB − MegaDescriptor RGB
     R1: +24.7 [+18.9,+31.2]*  R5: +19.6 [+14.6,+24.9]*  R10: +16.5 [+11.8,+21.4]*  mAP: +12.6 [ +6.8,+18.5]*  EER: -10.7 [-17.1, -3.4]*
   MegaDescriptor+ArcFace Mask − MegaDescriptor Mask
@@ -941,8 +941,8 @@ Extracting [test] (gray) [md_l384_s0] — 544 images …
     mean over seeds ± SD over seeds [95 % bootstrap CI], in %
 
   model                         seeds  R1                      R5                      R10                     mAP                     EER                     
-  DINOv2+ArcFace RGB                1   65.4      [56.6, 73.8]  74.5      [66.7, 82.1]  77.7      [70.2, 84.5]  84.1      [79.6, 88.3]  22.8      [18.3, 26.7] 
-  DINOv2+ArcFace Mask               1   84.0      [77.3, 90.3]  89.4      [83.9, 93.8]  91.5      [86.7, 95.3]  93.2      [89.0, 96.6]  13.1      [ 9.0, 16.6] 
+  DINOv2+ArcFace RGB                1   67.0      [58.2, 74.7]  79.3      [71.6, 86.2]  81.4      [73.8, 87.8]  83.1      [78.3, 87.3]  26.7      [21.4, 30.9] 
+  DINOv2+ArcFace Mask               1   85.1      [78.9, 90.6]  92.0      [87.3, 95.9]  92.6      [87.8, 96.4]  93.3      [89.7, 96.2]  15.7      [10.4, 19.0] 
   MegaDescriptor RGB                1   27.7      [19.8, 35.7]  38.8      [29.3, 48.1]  48.9      [40.1, 58.0]  61.4      [53.4, 69.2]  33.5      [28.9, 38.3] 
   MegaDescriptor Mask               1   47.9      [38.7, 56.3]  62.8      [53.9, 71.0]  66.0      [57.5, 74.1]  75.2      [69.2, 80.4]  33.4      [29.3, 38.5] 
   MegaDescriptor+ArcFace RGB        1   45.7      [37.0, 54.2]  59.6      [50.8, 67.9]  63.8      [55.2, 72.3]  74.3      [68.9, 79.5]  30.6      [25.4, 35.0] 
@@ -952,15 +952,15 @@ Extracting [test] (gray) [md_l384_s0] — 544 images …
 
   Paired differences A − B (pp) [95 % CI]   * = CI excludes 0
   DINOv2+ArcFace Mask − DINOv2+ArcFace RGB
-    R1: +18.6 [+11.6,+25.6]*  R5: +14.9 [ +8.4,+22.1]*  R10: +13.8 [ +7.8,+20.4]*  mAP:  +9.1 [ +3.2,+14.2]*  EER:  -9.7 [-14.6, -5.0]*
+    R1: +18.1 [+11.6,+24.9]*  R5: +12.8 [ +6.4,+19.9]*  R10: +11.2 [ +5.2,+18.1]*  mAP: +10.2 [ +5.3,+14.7]*  EER: -11.0 [-16.5, -6.2]*
   MegaDescriptor Mask − MegaDescriptor RGB
     R1: +20.2 [ +9.9,+29.9]*  R5: +23.9 [+15.9,+31.7]*  R10: +17.0 [ +9.0,+25.1]*  mAP: +13.9 [ +3.7,+23.3]*  EER:  -0.1 [ -5.7, +6.4] 
   MegaDescriptor+ArcFace Mask − MegaDescriptor+ArcFace RGB
     R1: +20.7 [+13.2,+28.6]*  R5: +14.9 [ +8.5,+21.4]*  R10: +15.4 [ +9.5,+22.0]*  mAP:  +9.7 [ +3.7,+15.5]*  EER:  -2.0 [ -8.0, +4.0] 
   MegaDescriptor+ArcFace RGB − DINOv2+ArcFace RGB
-    R1: -19.7 [-26.2,-13.5]*  R5: -14.9 [-21.1, -9.1]*  R10: -13.8 [-19.4, -8.9]*  mAP:  -9.8 [-15.3, -4.2]*  EER:  +7.7 [ +1.8,+13.3]*
+    R1: -21.3 [-28.3,-14.1]*  R5: -19.7 [-25.5,-14.1]*  R10: -17.6 [-23.5,-11.8]*  mAP:  -8.7 [-15.0, -2.1]*  EER:  +3.9 [ -1.3, +9.2] 
   MegaDescriptor+ArcFace Mask − DINOv2+ArcFace Mask
-    R1: -17.6 [-23.8,-11.7]*  R5: -14.9 [-21.3, -9.1]*  R10: -12.2 [-18.4, -6.6]*  mAP:  -9.1 [-13.6, -4.4]*  EER: +15.5 [+11.1,+20.0]*
+    R1: -18.6 [-24.7,-12.9]*  R5: -17.6 [-24.2,-11.4]*  R10: -13.3 [-19.7, -7.3]*  mAP:  -9.2 [-13.5, -4.8]*  EER: +12.9 [ +9.1,+17.8]*
   MegaDescriptor+ArcFace RGB − MegaDescriptor RGB
     R1: +18.1 [+11.1,+25.0]*  R5: +20.7 [+13.5,+28.1]*  R10: +14.9 [ +9.4,+20.9]*  mAP: +13.0 [ +4.7,+20.8]*  EER:  -2.9 [ -8.9, +2.3] 
   MegaDescriptor+ArcFace Mask − MegaDescriptor Mask
@@ -969,7 +969,7 @@ Extracting [test] (gray) [md_l384_s0] — 544 images …
     R1: +12.2 [ +5.7,+19.1]*  R5:  +8.5 [ +3.0,+14.5]*  R10:  +7.4 [ +2.7,+12.6]*  mAP:  +8.3 [ +3.3,+13.5]*  EER: -11.2 [-17.0, -6.2]*
 
   Saved → /home/stefan/HSP_Gelbbauchunke/embeddings/bootstrap_test.csv (+ _diffs.csv)
-################ dinov2b_color_s1  (2026-11-26 19:08:03) ################
+################ dinov2b_color_s1  (2026-12-01 19:23:45) ################
 Device    : cuda
 Backbone  : dinov2_b  embed_dim=512
 Kind      : color  img_size=518  resize=letterbox  mean=[0.485, 0.456, 0.406]  std=[0.229, 0.224, 0.225]
@@ -1022,166 +1022,166 @@ Phase 2 – fine-tune  (40 epochs, last 6 blocks unfrozen)
 
 
 
-  [P2 ep   3]  loss=2.8149  Rank-1=0.243  EER=0.371  lr=2.96e-04  ← best
+  [P2 ep   3]  loss=2.8150  Rank-1=0.235  EER=0.378  lr=2.96e-04  ← best
 
 
 
-  [P2 ep   4]  loss=1.6707  Rank-1=0.353  EER=0.405  lr=2.93e-04  ← best
+  [P2 ep   4]  loss=1.6684  Rank-1=0.349  EER=0.398  lr=2.93e-04  ← best
 
 
 
-  [P2 ep   5]  loss=0.9391  Rank-1=0.478  EER=0.326  lr=2.89e-04  ← best
+  [P2 ep   5]  loss=0.9393  Rank-1=0.475  EER=0.343  lr=2.89e-04  ← best
 
 
 
-  [P2 ep   6]  loss=0.5094  Rank-1=0.490  EER=0.375  lr=2.84e-04  ← best
+  [P2 ep   6]  loss=0.5121  Rank-1=0.541  EER=0.373  lr=2.84e-04  ← best
 
 
 
-  [P2 ep   7]  loss=0.3215  Rank-1=0.596  EER=0.266  lr=2.78e-04  ← best
+  [P2 ep   7]  loss=0.3295  Rank-1=0.655  EER=0.279  lr=2.78e-04  ← best
 
 
 
-  [P2 ep   8]  loss=0.2101  Rank-1=0.675  EER=0.314  lr=2.71e-04  ← best
+  [P2 ep   8]  loss=0.1932  Rank-1=0.643  EER=0.279  lr=2.71e-04
 
 
 
-  [P2 ep   9]  loss=0.1683  Rank-1=0.663  EER=0.317  lr=2.64e-04
+  [P2 ep   9]  loss=0.1527  Rank-1=0.647  EER=0.297  lr=2.64e-04
 
 
 
-  [P2 ep  10]  loss=0.0900  Rank-1=0.624  EER=0.315  lr=2.56e-04
+  [P2 ep  10]  loss=0.1388  Rank-1=0.671  EER=0.295  lr=2.56e-04  ← best
 
 
 
-  [P2 ep  11]  loss=0.0943  Rank-1=0.698  EER=0.288  lr=2.48e-04  ← best
+  [P2 ep  11]  loss=0.1050  Rank-1=0.631  EER=0.311  lr=2.48e-04
 
 
 
-  [P2 ep  12]  loss=0.0528  Rank-1=0.706  EER=0.290  lr=2.38e-04  ← best
+  [P2 ep  12]  loss=0.0601  Rank-1=0.729  EER=0.273  lr=2.38e-04  ← best
 
 
 
-  [P2 ep  13]  loss=0.0706  Rank-1=0.765  EER=0.263  lr=2.29e-04  ← best
+  [P2 ep  13]  loss=0.0667  Rank-1=0.725  EER=0.245  lr=2.29e-04
 
 
 
-  [P2 ep  14]  loss=0.0392  Rank-1=0.725  EER=0.229  lr=2.18e-04
+  [P2 ep  14]  loss=0.0253  Rank-1=0.776  EER=0.211  lr=2.18e-04  ← best
 
 
 
-  [P2 ep  15]  loss=0.0227  Rank-1=0.761  EER=0.234  lr=2.08e-04
+  [P2 ep  15]  loss=0.0243  Rank-1=0.698  EER=0.269  lr=2.08e-04
 
 
 
-  [P2 ep  16]  loss=0.0210  Rank-1=0.788  EER=0.221  lr=1.97e-04  ← best
+  [P2 ep  16]  loss=0.0181  Rank-1=0.745  EER=0.247  lr=1.97e-04
 
 
 
-  [P2 ep  17]  loss=0.0106  Rank-1=0.769  EER=0.214  lr=1.85e-04
+  [P2 ep  17]  loss=0.0083  Rank-1=0.792  EER=0.246  lr=1.85e-04  ← best
 
 
 
-  [P2 ep  18]  loss=0.0125  Rank-1=0.788  EER=0.228  lr=1.74e-04
+  [P2 ep  18]  loss=0.0109  Rank-1=0.800  EER=0.219  lr=1.74e-04  ← best
 
 
 
-  [P2 ep  19]  loss=0.0060  Rank-1=0.831  EER=0.216  lr=1.62e-04  ← best
+  [P2 ep  19]  loss=0.0031  Rank-1=0.808  EER=0.208  lr=1.62e-04  ← best
 
 
 
-  [P2 ep  20]  loss=0.0045  Rank-1=0.816  EER=0.206  lr=1.50e-04
+  [P2 ep  20]  loss=0.0072  Rank-1=0.804  EER=0.226  lr=1.50e-04
 
 
 
-  [P2 ep  21]  loss=0.0019  Rank-1=0.816  EER=0.208  lr=1.39e-04
+  [P2 ep  21]  loss=0.0013  Rank-1=0.804  EER=0.233  lr=1.39e-04
 
 
 
-  [P2 ep  22]  loss=0.0055  Rank-1=0.808  EER=0.199  lr=1.27e-04
+  [P2 ep  22]  loss=0.0047  Rank-1=0.804  EER=0.206  lr=1.27e-04
 
 
 
-  [P2 ep  23]  loss=0.0029  Rank-1=0.827  EER=0.209  lr=1.16e-04
+  [P2 ep  23]  loss=0.0022  Rank-1=0.816  EER=0.185  lr=1.16e-04  ← best
 
 
 
-  [P2 ep  24]  loss=0.0015  Rank-1=0.827  EER=0.180  lr=1.04e-04
+  [P2 ep  24]  loss=0.0015  Rank-1=0.816  EER=0.207  lr=1.04e-04
 
 
 
-  [P2 ep  25]  loss=0.0012  Rank-1=0.831  EER=0.184  lr=9.33e-05
+  [P2 ep  25]  loss=0.0012  Rank-1=0.831  EER=0.216  lr=9.33e-05  ← best
 
 
 
-  [P2 ep  26]  loss=0.0013  Rank-1=0.835  EER=0.203  lr=8.26e-05  ← best
+  [P2 ep  26]  loss=0.0015  Rank-1=0.831  EER=0.211  lr=8.26e-05
 
 
 
-  [P2 ep  27]  loss=0.0003  Rank-1=0.851  EER=0.190  lr=7.24e-05  ← best
+  [P2 ep  27]  loss=0.0026  Rank-1=0.835  EER=0.221  lr=7.24e-05  ← best
 
 
 
-  [P2 ep  28]  loss=0.0029  Rank-1=0.839  EER=0.173  lr=6.26e-05
+  [P2 ep  28]  loss=0.0003  Rank-1=0.831  EER=0.217  lr=6.26e-05
 
 
 
-  [P2 ep  29]  loss=0.0016  Rank-1=0.839  EER=0.181  lr=5.34e-05
+  [P2 ep  29]  loss=0.0005  Rank-1=0.824  EER=0.226  lr=5.34e-05
 
 
 
-  [P2 ep  30]  loss=0.0022  Rank-1=0.835  EER=0.191  lr=4.48e-05
+  [P2 ep  30]  loss=0.0026  Rank-1=0.839  EER=0.214  lr=4.48e-05  ← best
 
 
 
-  [P2 ep  31]  loss=0.0010  Rank-1=0.831  EER=0.206  lr=3.68e-05
+  [P2 ep  31]  loss=0.0023  Rank-1=0.824  EER=0.231  lr=3.68e-05
 
 
 
-  [P2 ep  32]  loss=0.0016  Rank-1=0.843  EER=0.227  lr=2.96e-05
+  [P2 ep  32]  loss=0.0007  Rank-1=0.831  EER=0.231  lr=2.96e-05
 
 
 
-  [P2 ep  33]  loss=0.0013  Rank-1=0.851  EER=0.205  lr=2.30e-05
+  [P2 ep  33]  loss=0.0034  Rank-1=0.839  EER=0.207  lr=2.30e-05
 
 
 
-  [P2 ep  34]  loss=0.0024  Rank-1=0.835  EER=0.200  lr=1.73e-05
+  [P2 ep  34]  loss=0.0005  Rank-1=0.839  EER=0.198  lr=1.73e-05
 
 
 
-  [P2 ep  35]  loss=0.0004  Rank-1=0.839  EER=0.199  lr=1.24e-05
+  [P2 ep  35]  loss=0.0027  Rank-1=0.835  EER=0.214  lr=1.24e-05
 
 
 
-  [P2 ep  36]  loss=0.0020  Rank-1=0.843  EER=0.196  lr=8.32e-06
+  [P2 ep  36]  loss=0.0011  Rank-1=0.831  EER=0.214  lr=8.32e-06
 
 
 
-  [P2 ep  37]  loss=0.0009  Rank-1=0.831  EER=0.203  lr=5.13e-06
+  [P2 ep  37]  loss=0.0004  Rank-1=0.824  EER=0.209  lr=5.13e-06
 
 
 
-  [P2 ep  38]  loss=0.0009  Rank-1=0.831  EER=0.204  lr=2.84e-06
+  [P2 ep  38]  loss=0.0018  Rank-1=0.820  EER=0.224  lr=2.84e-06
 
 
 
-  [P2 ep  39]  loss=0.0010  Rank-1=0.820  EER=0.201  lr=1.46e-06
+  [P2 ep  39]  loss=0.0014  Rank-1=0.827  EER=0.194  lr=1.46e-06
 
 
 
-  [P2 ep  40]  loss=0.0005  Rank-1=0.839  EER=0.194  lr=1.00e-06
+  [P2 ep  40]  loss=0.0002  Rank-1=0.835  EER=0.201  lr=1.00e-06
 
 ============================================================
 Training complete
-  Best val Rank-1 : 0.851
-  Best val EER    : 0.190
+  Best val Rank-1 : 0.839
+  Best val EER    : 0.214
   best_model.pt   → models/seeds/dinov2b_color_s1/best_model.pt
   last_model.pt   → models/seeds/dinov2b_color_s1/last_model.pt
 ============================================================
 Device: cuda
 Checkpoint: models/seeds/dinov2b_color_s1/best_model.pt
-  backbone=dinov2_b  embed_dim=512  checkpoint epoch=32  val Rank-1=0.851  EER=0.190
+  backbone=dinov2_b  embed_dim=512  checkpoint epoch=35  val Rank-1=0.839  EER=0.214
 Preproc: img_size=518  resize=letterbox  mean=(0.485, 0.456, 0.406)  std=(0.229, 0.224, 0.225)
 Extracting [train] (color) [dinov2b_s1] — 2368 images …
 
@@ -1195,7 +1195,7 @@ Extracting [test] (color) [dinov2b_s1] — 544 images …
 
   → (544, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/test_color_dinov2b_s1_*.npy
 
-################ dinov2b_gray_s1  (2026-11-26 20:40:01) ################
+################ dinov2b_gray_s1  (2026-12-01 20:55:37) ################
 Device    : cuda
 Backbone  : dinov2_b  embed_dim=512
 Kind      : gray  img_size=518  resize=letterbox  mean=[0.485, 0.456, 0.406]  std=[0.229, 0.224, 0.225]
@@ -1248,166 +1248,166 @@ Phase 2 – fine-tune  (40 epochs, last 6 blocks unfrozen)
 
 
 
-  [P2 ep   3]  loss=3.3658  Rank-1=0.710  EER=0.277  lr=2.96e-04  ← best
+  [P2 ep   3]  loss=3.3671  Rank-1=0.706  EER=0.279  lr=2.96e-04  ← best
 
 
 
-  [P2 ep   4]  loss=1.9278  Rank-1=0.843  EER=0.204  lr=2.93e-04  ← best
+  [P2 ep   4]  loss=1.9290  Rank-1=0.839  EER=0.221  lr=2.93e-04  ← best
 
 
 
-  [P2 ep   5]  loss=1.0215  Rank-1=0.843  EER=0.209  lr=2.89e-04
+  [P2 ep   5]  loss=1.0122  Rank-1=0.851  EER=0.194  lr=2.89e-04  ← best
 
 
 
-  [P2 ep   6]  loss=0.5468  Rank-1=0.894  EER=0.174  lr=2.84e-04  ← best
+  [P2 ep   6]  loss=0.5229  Rank-1=0.882  EER=0.163  lr=2.84e-04  ← best
 
 
 
-  [P2 ep   7]  loss=0.4243  Rank-1=0.898  EER=0.137  lr=2.78e-04  ← best
+  [P2 ep   7]  loss=0.4084  Rank-1=0.886  EER=0.129  lr=2.78e-04  ← best
 
 
 
-  [P2 ep   8]  loss=0.2214  Rank-1=0.914  EER=0.130  lr=2.71e-04  ← best
+  [P2 ep   8]  loss=0.2162  Rank-1=0.898  EER=0.146  lr=2.71e-04  ← best
 
 
 
-  [P2 ep   9]  loss=0.1928  Rank-1=0.898  EER=0.113  lr=2.64e-04
+  [P2 ep   9]  loss=0.2002  Rank-1=0.914  EER=0.109  lr=2.64e-04  ← best
 
 
 
-  [P2 ep  10]  loss=0.1212  Rank-1=0.925  EER=0.123  lr=2.56e-04  ← best
+  [P2 ep  10]  loss=0.1018  Rank-1=0.898  EER=0.112  lr=2.56e-04
 
 
 
-  [P2 ep  11]  loss=0.1094  Rank-1=0.929  EER=0.111  lr=2.48e-04  ← best
+  [P2 ep  11]  loss=0.1199  Rank-1=0.906  EER=0.133  lr=2.48e-04
 
 
 
-  [P2 ep  12]  loss=0.0840  Rank-1=0.922  EER=0.127  lr=2.38e-04
+  [P2 ep  12]  loss=0.0737  Rank-1=0.918  EER=0.109  lr=2.38e-04  ← best
 
 
 
-  [P2 ep  13]  loss=0.0476  Rank-1=0.914  EER=0.097  lr=2.29e-04
+  [P2 ep  13]  loss=0.0507  Rank-1=0.929  EER=0.112  lr=2.29e-04  ← best
 
 
 
-  [P2 ep  14]  loss=0.0372  Rank-1=0.918  EER=0.116  lr=2.18e-04
+  [P2 ep  14]  loss=0.0395  Rank-1=0.914  EER=0.087  lr=2.18e-04
 
 
 
-  [P2 ep  15]  loss=0.0431  Rank-1=0.925  EER=0.106  lr=2.08e-04
+  [P2 ep  15]  loss=0.0210  Rank-1=0.929  EER=0.075  lr=2.08e-04
 
 
 
-  [P2 ep  16]  loss=0.0223  Rank-1=0.922  EER=0.101  lr=1.97e-04
+  [P2 ep  16]  loss=0.0235  Rank-1=0.941  EER=0.085  lr=1.97e-04  ← best
 
 
 
-  [P2 ep  17]  loss=0.0294  Rank-1=0.925  EER=0.085  lr=1.85e-04
+  [P2 ep  17]  loss=0.0140  Rank-1=0.937  EER=0.099  lr=1.85e-04
 
 
 
-  [P2 ep  18]  loss=0.0037  Rank-1=0.929  EER=0.091  lr=1.74e-04
+  [P2 ep  18]  loss=0.0150  Rank-1=0.941  EER=0.089  lr=1.74e-04
 
 
 
-  [P2 ep  19]  loss=0.0077  Rank-1=0.929  EER=0.077  lr=1.62e-04
+  [P2 ep  19]  loss=0.0178  Rank-1=0.945  EER=0.075  lr=1.62e-04  ← best
 
 
 
-  [P2 ep  20]  loss=0.0099  Rank-1=0.922  EER=0.081  lr=1.50e-04
+  [P2 ep  20]  loss=0.0046  Rank-1=0.933  EER=0.083  lr=1.50e-04
 
 
 
-  [P2 ep  21]  loss=0.0063  Rank-1=0.925  EER=0.074  lr=1.39e-04
+  [P2 ep  21]  loss=0.0081  Rank-1=0.941  EER=0.073  lr=1.39e-04
 
 
 
-  [P2 ep  22]  loss=0.0023  Rank-1=0.925  EER=0.070  lr=1.27e-04
+  [P2 ep  22]  loss=0.0052  Rank-1=0.933  EER=0.072  lr=1.27e-04
 
 
 
-  [P2 ep  23]  loss=0.0019  Rank-1=0.933  EER=0.075  lr=1.16e-04  ← best
+  [P2 ep  23]  loss=0.0009  Rank-1=0.945  EER=0.079  lr=1.16e-04
 
 
 
-  [P2 ep  24]  loss=0.0031  Rank-1=0.937  EER=0.068  lr=1.04e-04  ← best
+  [P2 ep  24]  loss=0.0021  Rank-1=0.937  EER=0.066  lr=1.04e-04
 
 
 
-  [P2 ep  25]  loss=0.0012  Rank-1=0.941  EER=0.068  lr=9.33e-05  ← best
+  [P2 ep  25]  loss=0.0023  Rank-1=0.941  EER=0.073  lr=9.33e-05
 
 
 
-  [P2 ep  26]  loss=0.0008  Rank-1=0.933  EER=0.064  lr=8.26e-05
+  [P2 ep  26]  loss=0.0011  Rank-1=0.949  EER=0.083  lr=8.26e-05  ← best
 
 
 
-  [P2 ep  27]  loss=0.0006  Rank-1=0.929  EER=0.068  lr=7.24e-05
+  [P2 ep  27]  loss=0.0003  Rank-1=0.953  EER=0.064  lr=7.24e-05  ← best
 
 
 
-  [P2 ep  28]  loss=0.0031  Rank-1=0.933  EER=0.070  lr=6.26e-05
+  [P2 ep  28]  loss=0.0016  Rank-1=0.953  EER=0.075  lr=6.26e-05
 
 
 
-  [P2 ep  29]  loss=0.0007  Rank-1=0.933  EER=0.077  lr=5.34e-05
+  [P2 ep  29]  loss=0.0022  Rank-1=0.949  EER=0.062  lr=5.34e-05
 
 
 
-  [P2 ep  30]  loss=0.0008  Rank-1=0.933  EER=0.081  lr=4.48e-05
+  [P2 ep  30]  loss=0.0024  Rank-1=0.945  EER=0.070  lr=4.48e-05
 
 
 
-  [P2 ep  31]  loss=0.0005  Rank-1=0.933  EER=0.070  lr=3.68e-05
+  [P2 ep  31]  loss=0.0003  Rank-1=0.945  EER=0.075  lr=3.68e-05
 
 
 
-  [P2 ep  32]  loss=0.0007  Rank-1=0.941  EER=0.068  lr=2.96e-05
+  [P2 ep  32]  loss=0.0003  Rank-1=0.945  EER=0.081  lr=2.96e-05
 
 
 
-  [P2 ep  33]  loss=0.0012  Rank-1=0.937  EER=0.068  lr=2.30e-05
+  [P2 ep  33]  loss=0.0006  Rank-1=0.949  EER=0.072  lr=2.30e-05
 
 
 
-  [P2 ep  34]  loss=0.0010  Rank-1=0.937  EER=0.077  lr=1.73e-05
+  [P2 ep  34]  loss=0.0024  Rank-1=0.941  EER=0.081  lr=1.73e-05
 
 
 
-  [P2 ep  35]  loss=0.0037  Rank-1=0.941  EER=0.071  lr=1.24e-05
+  [P2 ep  35]  loss=0.0063  Rank-1=0.937  EER=0.075  lr=1.24e-05
 
 
 
-  [P2 ep  36]  loss=0.0055  Rank-1=0.933  EER=0.064  lr=8.32e-06
+  [P2 ep  36]  loss=0.0039  Rank-1=0.949  EER=0.074  lr=8.32e-06
 
 
 
-  [P2 ep  37]  loss=0.0005  Rank-1=0.937  EER=0.075  lr=5.13e-06
+  [P2 ep  37]  loss=0.0007  Rank-1=0.949  EER=0.066  lr=5.13e-06
 
 
 
-  [P2 ep  38]  loss=0.0034  Rank-1=0.941  EER=0.068  lr=2.84e-06
+  [P2 ep  38]  loss=0.0048  Rank-1=0.949  EER=0.075  lr=2.84e-06
 
 
 
-  [P2 ep  39]  loss=0.0023  Rank-1=0.937  EER=0.068  lr=1.46e-06
+  [P2 ep  39]  loss=0.0017  Rank-1=0.945  EER=0.072  lr=1.46e-06
 
 
 
-  [P2 ep  40]  loss=0.0005  Rank-1=0.933  EER=0.068  lr=1.00e-06
+  [P2 ep  40]  loss=0.0004  Rank-1=0.941  EER=0.077  lr=1.00e-06
 
 ============================================================
 Training complete
-  Best val Rank-1 : 0.941
-  Best val EER    : 0.068
+  Best val Rank-1 : 0.953
+  Best val EER    : 0.064
   best_model.pt   → models/seeds/dinov2b_gray_s1/best_model.pt
   last_model.pt   → models/seeds/dinov2b_gray_s1/last_model.pt
 ============================================================
 Device: cuda
 Checkpoint: models/seeds/dinov2b_gray_s1/best_model.pt
-  backbone=dinov2_b  embed_dim=512  checkpoint epoch=30  val Rank-1=0.941  EER=0.068
+  backbone=dinov2_b  embed_dim=512  checkpoint epoch=32  val Rank-1=0.953  EER=0.064
 Preproc: img_size=518  resize=letterbox  mean=(0.485, 0.456, 0.406)  std=(0.229, 0.224, 0.225)
 Extracting [train] (gray) [dinov2b_s1] — 2368 images …
 
@@ -1421,7 +1421,7 @@ Extracting [test] (gray) [dinov2b_s1] — 544 images …
 
   → (544, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/test_gray_dinov2b_s1_*.npy
 
-################ md_l384_color_s1  (2026-11-26 22:11:52) ################
+################ md_l384_color_s1  (2026-12-01 22:27:29) ################
 Device    : cuda
 Backbone  : megadescriptor_l  embed_dim=512
 Kind      : color  img_size=384  resize=stretch  mean=[0.5, 0.5, 0.5]  std=[0.5, 0.5, 0.5]
@@ -1647,7 +1647,7 @@ Extracting [test] (color) [md_l384_s1] — 544 images …
 
   → (544, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/test_color_md_l384_s1_*.npy
 
-################ md_l384_gray_s1  (2026-11-26 23:17:49) ################
+################ md_l384_gray_s1  (2026-12-01 23:33:22) ################
 Device    : cuda
 Backbone  : megadescriptor_l  embed_dim=512
 Kind      : gray  img_size=384  resize=stretch  mean=[0.5, 0.5, 0.5]  std=[0.5, 0.5, 0.5]
@@ -1879,8 +1879,8 @@ Extracting [test] (gray) [md_l384_s1] — 544 images …
     mean over seeds ± SD over seeds [95 % bootstrap CI], in %
 
   model                         seeds  R1                      R5                      R10                     mAP                     EER                     
-  DINOv2+ArcFace RGB                2   85.1 ±0.0 [80.6, 89.2]  90.8 ±0.3 [86.7, 94.3]  91.8 ±0.0 [88.0, 95.0]  90.8 ±0.2 [88.7, 92.8]  20.0 ±1.4 [15.6, 23.7] 
-  DINOv2+ArcFace Mask               2   93.9 ±0.3 [90.3, 96.9]  97.1 ±0.3 [94.5, 99.0]  98.4 ±0.0 [97.0, 99.6]  95.8 ±0.4 [93.6, 97.6]   6.8 ±0.0 [ 4.5,  9.6] 
+  DINOv2+ArcFace RGB                2   84.1 ±0.3 [79.2, 88.6]  89.2 ±0.3 [85.1, 92.9]  90.8 ±0.3 [86.9, 94.1]  89.9 ±0.4 [87.5, 92.1]  19.9 ±2.1 [15.4, 24.0] 
+  DINOv2+ArcFace Mask               2   94.9 ±0.6 [91.5, 97.6]  97.3 ±0.0 [95.0, 99.2]  98.0 ±0.0 [96.3, 99.4]  96.4 ±0.3 [94.4, 98.0]   6.4 ±0.0 [ 4.2,  9.7] 
   MegaDescriptor RGB                1   36.5      [29.9, 42.9]  53.7      [46.8, 60.4]  61.2      [54.3, 67.9]  65.9      [60.4, 71.1]  38.6      [32.4, 44.7] 
   MegaDescriptor Mask               1   55.3      [47.5, 62.3]  72.5      [66.2, 78.5]  79.2      [73.3, 84.7]  72.0      [67.3, 76.3]  36.3      [29.9, 42.7] 
   MegaDescriptor+ArcFace RGB        2   60.6 ±0.8 [54.4, 66.4]  73.1 ±0.3 [67.0, 78.9]  77.8 ±0.3 [72.1, 83.0]  77.9 ±0.9 [74.7, 81.1]  28.0 ±0.0 [23.3, 32.9] 
@@ -1890,15 +1890,15 @@ Extracting [test] (gray) [md_l384_s1] — 544 images …
 
   Paired differences A − B (pp) [95 % CI]   * = CI excludes 0
   DINOv2+ArcFace Mask − DINOv2+ArcFace RGB
-    R1:  +8.8 [ +5.5,+12.4]*  R5:  +6.3 [ +3.6, +9.3]*  R10:  +6.7 [ +4.1, +9.7]*  mAP:  +5.0 [ +2.5, +7.4]*  EER: -13.2 [-16.3, -9.0]*
+    R1: +10.8 [ +7.4,+14.4]*  R5:  +8.0 [ +5.0,+11.5]*  R10:  +7.3 [ +4.5,+10.4]*  mAP:  +6.5 [ +4.2, +8.8]*  EER: -13.4 [-17.1, -9.1]*
   MegaDescriptor Mask − MegaDescriptor RGB
     R1: +18.8 [+10.9,+27.1]*  R5: +18.8 [+11.9,+25.4]*  R10: +18.0 [+11.6,+24.7]*  mAP:  +6.1 [ -0.8,+12.7]   EER:  -2.3 [-10.3, +5.7] 
   MegaDescriptor+ArcFace Mask − MegaDescriptor+ArcFace RGB
     R1: +20.6 [+13.7,+27.5]*  R5: +15.7 [+10.4,+21.3]*  R10: +13.1 [ +8.4,+18.2]*  mAP:  +9.4 [ +5.0,+13.7]*  EER:  -5.1 [-10.2, +0.3] 
   MegaDescriptor+ArcFace RGB − DINOv2+ArcFace RGB
-    R1: -24.5 [-29.7,-19.6]*  R5: -17.6 [-22.6,-13.1]*  R10: -13.9 [-18.4, -9.9]*  mAP: -12.9 [-16.3, -9.6]*  EER:  +8.0 [ +3.3,+13.1]*
+    R1: -23.5 [-29.1,-18.6]*  R5: -16.1 [-21.2,-11.6]*  R10: -12.9 [-17.7, -8.6]*  mAP: -11.9 [-15.6, -8.3]*  EER:  +8.1 [ +3.2,+13.5]*
   MegaDescriptor+ArcFace Mask − DINOv2+ArcFace Mask
-    R1: -12.7 [-17.3, -8.6]*  R5:  -8.2 [-12.1, -4.9]*  R10:  -7.5 [-11.0, -4.5]*  mAP:  -8.4 [-11.1, -5.7]*  EER: +16.0 [+11.8,+20.3]*
+    R1: -13.7 [-18.3, -9.6]*  R5:  -8.4 [-12.5, -4.8]*  R10:  -7.1 [-10.6, -4.0]*  mAP:  -9.0 [-11.7, -6.5]*  EER: +16.4 [+12.4,+20.3]*
   MegaDescriptor+ArcFace RGB − MegaDescriptor RGB
     R1: +24.1 [+18.2,+30.4]*  R5: +19.4 [+14.5,+24.2]*  R10: +16.7 [+12.3,+21.2]*  mAP: +12.0 [ +6.8,+17.7]*  EER: -10.6 [-16.5, -4.7]*
   MegaDescriptor+ArcFace Mask − MegaDescriptor Mask
@@ -1912,8 +1912,8 @@ Extracting [test] (gray) [md_l384_s1] — 544 images …
     mean over seeds ± SD over seeds [95 % bootstrap CI], in %
 
   model                         seeds  R1                      R5                      R10                     mAP                     EER                     
-  DINOv2+ArcFace RGB                2   67.0 ±2.3 [59.4, 74.5]  76.3 ±2.6 [68.9, 82.9]  78.7 ±1.5 [71.5, 85.4]  85.2 ±1.6 [81.6, 88.6]  23.5 ±1.0 [19.8, 27.4] 
-  DINOv2+ArcFace Mask               2   83.5 ±0.8 [77.0, 89.4]  90.4 ±1.5 [85.5, 94.4]  92.6 ±1.5 [88.0, 95.9]  92.0 ±1.7 [88.1, 95.3]  13.0 ±0.1 [ 9.2, 16.7] 
+  DINOv2+ArcFace RGB                2   65.7 ±1.9 [57.7, 73.3]  77.1 ±3.0 [69.7, 83.8]  79.0 ±3.4 [71.9, 85.5]  83.4 ±0.5 [79.4, 87.1]  25.5 ±1.6 [21.4, 30.0] 
+  DINOv2+ArcFace Mask               2   84.3 ±1.1 [78.0, 90.0]  91.8 ±0.4 [87.0, 95.6]  93.4 ±1.1 [88.9, 96.8]  92.0 ±1.8 [88.5, 95.0]  14.8 ±1.4 [10.2, 18.9] 
   MegaDescriptor RGB                1   27.7      [19.8, 35.7]  38.8      [29.3, 48.1]  48.9      [40.1, 58.0]  61.4      [53.4, 69.2]  33.5      [28.9, 38.3] 
   MegaDescriptor Mask               1   47.9      [38.7, 56.3]  62.8      [53.9, 71.0]  66.0      [57.5, 74.1]  75.2      [69.2, 80.4]  33.4      [29.3, 38.5] 
   MegaDescriptor+ArcFace RGB        2   46.0 ±0.4 [37.3, 54.2]  58.8 ±1.1 [50.3, 66.8]  62.8 ±1.5 [54.6, 70.6]  74.4 ±0.1 [69.3, 79.1]  31.1 ±0.7 [26.5, 35.0] 
@@ -1923,15 +1923,15 @@ Extracting [test] (gray) [md_l384_s1] — 544 images …
 
   Paired differences A − B (pp) [95 % CI]   * = CI excludes 0
   DINOv2+ArcFace Mask − DINOv2+ArcFace RGB
-    R1: +16.5 [+11.0,+22.4]*  R5: +14.1 [ +8.3,+20.1]*  R10: +13.8 [ +7.9,+19.9]*  mAP:  +6.7 [ +1.7,+11.1]*  EER: -10.5 [-14.3, -6.9]*
+    R1: +18.6 [+13.0,+24.6]*  R5: +14.6 [ +8.8,+21.0]*  R10: +14.4 [ +8.5,+20.8]*  mAP:  +8.6 [ +4.1,+12.9]*  EER: -10.8 [-15.6, -7.3]*
   MegaDescriptor Mask − MegaDescriptor RGB
     R1: +20.2 [ +9.9,+29.9]*  R5: +23.9 [+15.9,+31.7]*  R10: +17.0 [ +9.0,+25.1]*  mAP: +13.9 [ +3.7,+23.3]*  EER:  -0.1 [ -5.7, +6.4] 
   MegaDescriptor+ArcFace Mask − MegaDescriptor+ArcFace RGB
     R1: +19.9 [+12.9,+27.0]*  R5: +16.5 [+10.7,+22.3]*  R10: +16.2 [+10.9,+22.0]*  mAP:  +9.1 [ +4.3,+13.7]*  EER:  -3.9 [ -9.1, +2.3] 
   MegaDescriptor+ArcFace RGB − DINOv2+ArcFace RGB
-    R1: -21.0 [-26.9,-15.2]*  R5: -17.6 [-22.6,-12.7]*  R10: -16.0 [-20.6,-11.4]*  mAP: -10.8 [-15.7, -6.2]*  EER:  +7.6 [ +2.6,+12.3]*
+    R1: -19.7 [-25.6,-14.1]*  R5: -18.4 [-23.5,-13.2]*  R10: -16.2 [-21.3,-11.4]*  mAP:  -9.0 [-14.1, -3.9]*  EER:  +5.5 [ -0.0, +9.9] 
   MegaDescriptor+ArcFace Mask − DINOv2+ArcFace Mask
-    R1: -17.6 [-23.1,-12.4]*  R5: -15.2 [-21.1, -9.8]*  R10: -13.6 [-19.3, -8.2]*  mAP:  -8.4 [-12.8, -4.0]*  EER: +14.1 [+10.2,+18.7]*
+    R1: -18.4 [-23.6,-13.3]*  R5: -16.5 [-22.6,-10.8]*  R10: -14.4 [-20.3, -8.9]*  mAP:  -8.4 [-12.7, -4.2]*  EER: +12.4 [ +9.0,+16.6]*
   MegaDescriptor+ArcFace RGB − MegaDescriptor RGB
     R1: +18.4 [+12.1,+24.4]*  R5: +19.9 [+13.4,+26.8]*  R10: +13.8 [ +8.4,+19.4]*  mAP: +13.1 [ +5.2,+21.0]*  EER:  -2.4 [ -8.0, +2.5] 
   MegaDescriptor+ArcFace Mask − MegaDescriptor Mask
@@ -1940,7 +1940,7 @@ Extracting [test] (gray) [md_l384_s1] — 544 images …
     R1: +12.2 [ +5.7,+19.1]*  R5:  +8.5 [ +3.0,+14.5]*  R10:  +7.4 [ +2.7,+12.6]*  mAP:  +8.3 [ +3.3,+13.5]*  EER: -11.2 [-17.0, -6.2]*
 
   Saved → /home/stefan/HSP_Gelbbauchunke/embeddings/bootstrap_test.csv (+ _diffs.csv)
-################ dinov2b_color_s2  (2026-11-27 00:23:49) ################
+################ dinov2b_color_s2  (2026-12-02 00:39:19) ################
 Device    : cuda
 Backbone  : dinov2_b  embed_dim=512
 Kind      : color  img_size=518  resize=letterbox  mean=[0.485, 0.456, 0.406]  std=[0.229, 0.224, 0.225]
@@ -1989,170 +1989,170 @@ Phase 2 – fine-tune  (40 epochs, last 6 blocks unfrozen)
 
 
 
-  [P2 ep   2]  loss=4.3076  Rank-1=0.192  EER=0.466  lr=2.98e-04  ← best
+  [P2 ep   2]  loss=4.3085  Rank-1=0.176  EER=0.488  lr=2.98e-04  ← best
 
 
 
-  [P2 ep   3]  loss=2.6592  Rank-1=0.251  EER=0.405  lr=2.96e-04  ← best
+  [P2 ep   3]  loss=2.6653  Rank-1=0.263  EER=0.400  lr=2.96e-04  ← best
 
 
 
-  [P2 ep   4]  loss=1.6092  Rank-1=0.384  EER=0.364  lr=2.93e-04  ← best
+  [P2 ep   4]  loss=1.6252  Rank-1=0.357  EER=0.374  lr=2.93e-04  ← best
 
 
 
-  [P2 ep   5]  loss=0.9371  Rank-1=0.494  EER=0.356  lr=2.89e-04  ← best
+  [P2 ep   5]  loss=0.9542  Rank-1=0.471  EER=0.350  lr=2.89e-04  ← best
 
 
 
-  [P2 ep   6]  loss=0.5086  Rank-1=0.600  EER=0.317  lr=2.84e-04  ← best
+  [P2 ep   6]  loss=0.5080  Rank-1=0.557  EER=0.328  lr=2.84e-04  ← best
 
 
 
-  [P2 ep   7]  loss=0.3378  Rank-1=0.616  EER=0.352  lr=2.78e-04  ← best
+  [P2 ep   7]  loss=0.3386  Rank-1=0.643  EER=0.334  lr=2.78e-04  ← best
 
 
 
-  [P2 ep   8]  loss=0.2278  Rank-1=0.631  EER=0.349  lr=2.71e-04  ← best
+  [P2 ep   8]  loss=0.2265  Rank-1=0.647  EER=0.276  lr=2.71e-04  ← best
 
 
 
-  [P2 ep   9]  loss=0.1605  Rank-1=0.686  EER=0.316  lr=2.64e-04  ← best
+  [P2 ep   9]  loss=0.1453  Rank-1=0.620  EER=0.365  lr=2.64e-04
 
 
 
-  [P2 ep  10]  loss=0.1139  Rank-1=0.671  EER=0.275  lr=2.56e-04
+  [P2 ep  10]  loss=0.1053  Rank-1=0.667  EER=0.298  lr=2.56e-04  ← best
 
 
 
-  [P2 ep  11]  loss=0.0740  Rank-1=0.682  EER=0.273  lr=2.48e-04
+  [P2 ep  11]  loss=0.0809  Rank-1=0.682  EER=0.290  lr=2.48e-04  ← best
 
 
 
-  [P2 ep  12]  loss=0.0618  Rank-1=0.733  EER=0.279  lr=2.38e-04  ← best
+  [P2 ep  12]  loss=0.0765  Rank-1=0.706  EER=0.244  lr=2.38e-04  ← best
 
 
 
-  [P2 ep  13]  loss=0.0450  Rank-1=0.745  EER=0.255  lr=2.29e-04  ← best
+  [P2 ep  13]  loss=0.0457  Rank-1=0.769  EER=0.280  lr=2.29e-04  ← best
 
 
 
-  [P2 ep  14]  loss=0.0523  Rank-1=0.773  EER=0.294  lr=2.18e-04  ← best
+  [P2 ep  14]  loss=0.0532  Rank-1=0.710  EER=0.253  lr=2.18e-04
 
 
 
-  [P2 ep  15]  loss=0.0446  Rank-1=0.800  EER=0.241  lr=2.08e-04  ← best
+  [P2 ep  15]  loss=0.0414  Rank-1=0.753  EER=0.216  lr=2.08e-04
 
 
 
-  [P2 ep  16]  loss=0.0231  Rank-1=0.796  EER=0.250  lr=1.97e-04
+  [P2 ep  16]  loss=0.0144  Rank-1=0.788  EER=0.249  lr=1.97e-04  ← best
 
 
 
-  [P2 ep  17]  loss=0.0112  Rank-1=0.765  EER=0.222  lr=1.85e-04
+  [P2 ep  17]  loss=0.0241  Rank-1=0.796  EER=0.202  lr=1.85e-04  ← best
 
 
 
-  [P2 ep  18]  loss=0.0183  Rank-1=0.808  EER=0.231  lr=1.74e-04  ← best
+  [P2 ep  18]  loss=0.0156  Rank-1=0.800  EER=0.210  lr=1.74e-04  ← best
 
 
 
-  [P2 ep  19]  loss=0.0123  Rank-1=0.796  EER=0.213  lr=1.62e-04
+  [P2 ep  19]  loss=0.0033  Rank-1=0.808  EER=0.168  lr=1.62e-04  ← best
 
 
 
-  [P2 ep  20]  loss=0.0067  Rank-1=0.824  EER=0.199  lr=1.50e-04  ← best
+  [P2 ep  20]  loss=0.0068  Rank-1=0.800  EER=0.177  lr=1.50e-04
 
 
 
-  [P2 ep  21]  loss=0.0028  Rank-1=0.835  EER=0.201  lr=1.39e-04  ← best
+  [P2 ep  21]  loss=0.0012  Rank-1=0.800  EER=0.186  lr=1.39e-04
 
 
 
-  [P2 ep  22]  loss=0.0017  Rank-1=0.816  EER=0.205  lr=1.27e-04
+  [P2 ep  22]  loss=0.0053  Rank-1=0.816  EER=0.194  lr=1.27e-04  ← best
 
 
 
-  [P2 ep  23]  loss=0.0011  Rank-1=0.820  EER=0.159  lr=1.16e-04
+  [P2 ep  23]  loss=0.0014  Rank-1=0.827  EER=0.184  lr=1.16e-04  ← best
 
 
 
-  [P2 ep  24]  loss=0.0009  Rank-1=0.816  EER=0.195  lr=1.04e-04
+  [P2 ep  24]  loss=0.0006  Rank-1=0.824  EER=0.198  lr=1.04e-04
 
 
 
-  [P2 ep  25]  loss=0.0008  Rank-1=0.831  EER=0.177  lr=9.33e-05
+  [P2 ep  25]  loss=0.0009  Rank-1=0.820  EER=0.183  lr=9.33e-05
 
 
 
-  [P2 ep  26]  loss=0.0021  Rank-1=0.827  EER=0.204  lr=8.26e-05
+  [P2 ep  26]  loss=0.0023  Rank-1=0.812  EER=0.200  lr=8.26e-05
 
 
 
-  [P2 ep  27]  loss=0.0014  Rank-1=0.827  EER=0.184  lr=7.24e-05
+  [P2 ep  27]  loss=0.0008  Rank-1=0.824  EER=0.188  lr=7.24e-05
 
 
 
-  [P2 ep  28]  loss=0.0003  Rank-1=0.827  EER=0.190  lr=6.26e-05
+  [P2 ep  28]  loss=0.0006  Rank-1=0.827  EER=0.173  lr=6.26e-05
 
 
 
-  [P2 ep  29]  loss=0.0008  Rank-1=0.835  EER=0.180  lr=5.34e-05
+  [P2 ep  29]  loss=0.0042  Rank-1=0.824  EER=0.174  lr=5.34e-05
 
 
 
-  [P2 ep  30]  loss=0.0025  Rank-1=0.835  EER=0.181  lr=4.48e-05
+  [P2 ep  30]  loss=0.0012  Rank-1=0.824  EER=0.191  lr=4.48e-05
 
 
 
-  [P2 ep  31]  loss=0.0004  Rank-1=0.847  EER=0.195  lr=3.68e-05  ← best
+  [P2 ep  31]  loss=0.0020  Rank-1=0.835  EER=0.175  lr=3.68e-05  ← best
 
 
 
-  [P2 ep  32]  loss=0.0005  Rank-1=0.839  EER=0.168  lr=2.96e-05
+  [P2 ep  32]  loss=0.0008  Rank-1=0.831  EER=0.169  lr=2.96e-05
 
 
 
-  [P2 ep  33]  loss=0.0010  Rank-1=0.835  EER=0.184  lr=2.30e-05
+  [P2 ep  33]  loss=0.0005  Rank-1=0.827  EER=0.176  lr=2.30e-05
 
 
 
-  [P2 ep  34]  loss=0.0013  Rank-1=0.827  EER=0.188  lr=1.73e-05
+  [P2 ep  34]  loss=0.0028  Rank-1=0.827  EER=0.180  lr=1.73e-05
 
 
 
-  [P2 ep  35]  loss=0.0012  Rank-1=0.835  EER=0.177  lr=1.24e-05
+  [P2 ep  35]  loss=0.0003  Rank-1=0.839  EER=0.182  lr=1.24e-05  ← best
 
 
 
-  [P2 ep  36]  loss=0.0009  Rank-1=0.839  EER=0.174  lr=8.32e-06
+  [P2 ep  36]  loss=0.0007  Rank-1=0.824  EER=0.183  lr=8.32e-06
 
 
 
-  [P2 ep  37]  loss=0.0004  Rank-1=0.831  EER=0.186  lr=5.13e-06
+  [P2 ep  37]  loss=0.0024  Rank-1=0.827  EER=0.178  lr=5.13e-06
 
 
 
-  [P2 ep  38]  loss=0.0026  Rank-1=0.835  EER=0.175  lr=2.84e-06
+  [P2 ep  38]  loss=0.0007  Rank-1=0.827  EER=0.183  lr=2.84e-06
 
 
 
-  [P2 ep  39]  loss=0.0011  Rank-1=0.835  EER=0.177  lr=1.46e-06
+  [P2 ep  39]  loss=0.0005  Rank-1=0.831  EER=0.170  lr=1.46e-06
 
 
 
-  [P2 ep  40]  loss=0.0031  Rank-1=0.831  EER=0.188  lr=1.00e-06
+  [P2 ep  40]  loss=0.0051  Rank-1=0.839  EER=0.184  lr=1.00e-06
 
 ============================================================
 Training complete
-  Best val Rank-1 : 0.847
-  Best val EER    : 0.195
+  Best val Rank-1 : 0.839
+  Best val EER    : 0.182
   best_model.pt   → models/seeds/dinov2b_color_s2/best_model.pt
   last_model.pt   → models/seeds/dinov2b_color_s2/last_model.pt
 ============================================================
 Device: cuda
 Checkpoint: models/seeds/dinov2b_color_s2/best_model.pt
-  backbone=dinov2_b  embed_dim=512  checkpoint epoch=36  val Rank-1=0.847  EER=0.195
+  backbone=dinov2_b  embed_dim=512  checkpoint epoch=40  val Rank-1=0.839  EER=0.182
 Preproc: img_size=518  resize=letterbox  mean=(0.485, 0.456, 0.406)  std=(0.229, 0.224, 0.225)
 Extracting [train] (color) [dinov2b_s2] — 2368 images …
 
@@ -2166,7 +2166,7 @@ Extracting [test] (color) [dinov2b_s2] — 544 images …
 
   → (544, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/test_color_dinov2b_s2_*.npy
 
-################ dinov2b_gray_s2  (2026-11-27 01:55:51) ################
+################ dinov2b_gray_s2  (2026-12-02 02:11:19) ################
 Device    : cuda
 Backbone  : dinov2_b  embed_dim=512
 Kind      : gray  img_size=518  resize=letterbox  mean=[0.485, 0.456, 0.406]  std=[0.229, 0.224, 0.225]
@@ -2215,170 +2215,170 @@ Phase 2 – fine-tune  (40 epochs, last 6 blocks unfrozen)
 
 
 
-  [P2 ep   2]  loss=5.5683  Rank-1=0.518  EER=0.332  lr=2.98e-04  ← best
+  [P2 ep   2]  loss=5.5689  Rank-1=0.525  EER=0.334  lr=2.98e-04  ← best
 
 
 
-  [P2 ep   3]  loss=3.6856  Rank-1=0.671  EER=0.307  lr=2.96e-04  ← best
+  [P2 ep   3]  loss=3.6866  Rank-1=0.678  EER=0.293  lr=2.96e-04  ← best
 
 
 
-  [P2 ep   4]  loss=2.2177  Rank-1=0.820  EER=0.270  lr=2.93e-04  ← best
+  [P2 ep   4]  loss=2.2247  Rank-1=0.800  EER=0.221  lr=2.93e-04  ← best
 
 
 
-  [P2 ep   5]  loss=1.1285  Rank-1=0.871  EER=0.155  lr=2.89e-04  ← best
+  [P2 ep   5]  loss=1.1251  Rank-1=0.851  EER=0.169  lr=2.89e-04  ← best
 
 
 
-  [P2 ep   6]  loss=0.5727  Rank-1=0.898  EER=0.176  lr=2.84e-04  ← best
+  [P2 ep   6]  loss=0.5671  Rank-1=0.902  EER=0.175  lr=2.84e-04  ← best
 
 
 
-  [P2 ep   7]  loss=0.4132  Rank-1=0.906  EER=0.138  lr=2.78e-04  ← best
+  [P2 ep   7]  loss=0.4345  Rank-1=0.922  EER=0.120  lr=2.78e-04  ← best
 
 
 
-  [P2 ep   8]  loss=0.2977  Rank-1=0.882  EER=0.130  lr=2.71e-04
+  [P2 ep   8]  loss=0.3027  Rank-1=0.890  EER=0.136  lr=2.71e-04
 
 
 
-  [P2 ep   9]  loss=0.1687  Rank-1=0.898  EER=0.136  lr=2.64e-04
+  [P2 ep   9]  loss=0.1763  Rank-1=0.898  EER=0.126  lr=2.64e-04
 
 
 
-  [P2 ep  10]  loss=0.1387  Rank-1=0.906  EER=0.127  lr=2.56e-04
+  [P2 ep  10]  loss=0.1462  Rank-1=0.910  EER=0.116  lr=2.56e-04
 
 
 
-  [P2 ep  11]  loss=0.0789  Rank-1=0.925  EER=0.120  lr=2.48e-04  ← best
+  [P2 ep  11]  loss=0.0999  Rank-1=0.918  EER=0.109  lr=2.48e-04
 
 
 
-  [P2 ep  12]  loss=0.0887  Rank-1=0.902  EER=0.103  lr=2.38e-04
+  [P2 ep  12]  loss=0.0788  Rank-1=0.910  EER=0.104  lr=2.38e-04
 
 
 
-  [P2 ep  13]  loss=0.0613  Rank-1=0.922  EER=0.104  lr=2.29e-04
+  [P2 ep  13]  loss=0.0626  Rank-1=0.902  EER=0.125  lr=2.29e-04
 
 
 
-  [P2 ep  14]  loss=0.0328  Rank-1=0.902  EER=0.087  lr=2.18e-04
+  [P2 ep  14]  loss=0.0332  Rank-1=0.922  EER=0.099  lr=2.18e-04
 
 
 
-  [P2 ep  15]  loss=0.0304  Rank-1=0.922  EER=0.087  lr=2.08e-04
+  [P2 ep  15]  loss=0.0349  Rank-1=0.929  EER=0.086  lr=2.08e-04  ← best
 
 
 
-  [P2 ep  16]  loss=0.0217  Rank-1=0.929  EER=0.068  lr=1.97e-04  ← best
+  [P2 ep  16]  loss=0.0346  Rank-1=0.914  EER=0.083  lr=1.97e-04
 
 
 
-  [P2 ep  17]  loss=0.0225  Rank-1=0.914  EER=0.062  lr=1.85e-04
+  [P2 ep  17]  loss=0.0105  Rank-1=0.929  EER=0.066  lr=1.85e-04
 
 
 
-  [P2 ep  18]  loss=0.0060  Rank-1=0.914  EER=0.079  lr=1.74e-04
+  [P2 ep  18]  loss=0.0081  Rank-1=0.929  EER=0.087  lr=1.74e-04
 
 
 
-  [P2 ep  19]  loss=0.0057  Rank-1=0.918  EER=0.068  lr=1.62e-04
+  [P2 ep  19]  loss=0.0062  Rank-1=0.933  EER=0.058  lr=1.62e-04  ← best
 
 
 
-  [P2 ep  20]  loss=0.0056  Rank-1=0.922  EER=0.064  lr=1.50e-04
+  [P2 ep  20]  loss=0.0038  Rank-1=0.933  EER=0.056  lr=1.50e-04
 
 
 
-  [P2 ep  21]  loss=0.0027  Rank-1=0.914  EER=0.060  lr=1.39e-04
+  [P2 ep  21]  loss=0.0063  Rank-1=0.933  EER=0.053  lr=1.39e-04
 
 
 
-  [P2 ep  22]  loss=0.0043  Rank-1=0.922  EER=0.060  lr=1.27e-04
+  [P2 ep  22]  loss=0.0075  Rank-1=0.925  EER=0.062  lr=1.27e-04
 
 
 
-  [P2 ep  23]  loss=0.0026  Rank-1=0.925  EER=0.056  lr=1.16e-04
+  [P2 ep  23]  loss=0.0006  Rank-1=0.929  EER=0.060  lr=1.16e-04
 
 
 
-  [P2 ep  24]  loss=0.0033  Rank-1=0.929  EER=0.060  lr=1.04e-04
+  [P2 ep  24]  loss=0.0018  Rank-1=0.925  EER=0.058  lr=1.04e-04
 
 
 
-  [P2 ep  25]  loss=0.0016  Rank-1=0.925  EER=0.062  lr=9.33e-05
+  [P2 ep  25]  loss=0.0010  Rank-1=0.929  EER=0.060  lr=9.33e-05
 
 
 
-  [P2 ep  26]  loss=0.0014  Rank-1=0.929  EER=0.062  lr=8.26e-05
+  [P2 ep  26]  loss=0.0010  Rank-1=0.929  EER=0.062  lr=8.26e-05
 
 
 
-  [P2 ep  27]  loss=0.0008  Rank-1=0.925  EER=0.060  lr=7.24e-05
+  [P2 ep  27]  loss=0.0011  Rank-1=0.929  EER=0.062  lr=7.24e-05
 
 
 
-  [P2 ep  28]  loss=0.0002  Rank-1=0.925  EER=0.054  lr=6.26e-05
+  [P2 ep  28]  loss=0.0007  Rank-1=0.929  EER=0.056  lr=6.26e-05
 
 
 
-  [P2 ep  29]  loss=0.0047  Rank-1=0.929  EER=0.058  lr=5.34e-05
+  [P2 ep  29]  loss=0.0026  Rank-1=0.933  EER=0.064  lr=5.34e-05
 
 
 
-  [P2 ep  30]  loss=0.0014  Rank-1=0.929  EER=0.058  lr=4.48e-05
+  [P2 ep  30]  loss=0.0012  Rank-1=0.933  EER=0.062  lr=4.48e-05
 
 
 
-  [P2 ep  31]  loss=0.0037  Rank-1=0.925  EER=0.056  lr=3.68e-05
+  [P2 ep  31]  loss=0.0023  Rank-1=0.925  EER=0.060  lr=3.68e-05
 
 
 
-  [P2 ep  32]  loss=0.0018  Rank-1=0.925  EER=0.060  lr=2.96e-05
+  [P2 ep  32]  loss=0.0006  Rank-1=0.933  EER=0.060  lr=2.96e-05
 
 
 
-  [P2 ep  33]  loss=0.0019  Rank-1=0.929  EER=0.056  lr=2.30e-05
+  [P2 ep  33]  loss=0.0017  Rank-1=0.937  EER=0.066  lr=2.30e-05  ← best
 
 
 
-  [P2 ep  34]  loss=0.0029  Rank-1=0.925  EER=0.054  lr=1.73e-05
+  [P2 ep  34]  loss=0.0023  Rank-1=0.937  EER=0.058  lr=1.73e-05
 
 
 
-  [P2 ep  35]  loss=0.0002  Rank-1=0.925  EER=0.062  lr=1.24e-05
+  [P2 ep  35]  loss=0.0002  Rank-1=0.933  EER=0.060  lr=1.24e-05
 
 
 
-  [P2 ep  36]  loss=0.0022  Rank-1=0.925  EER=0.052  lr=8.32e-06
+  [P2 ep  36]  loss=0.0010  Rank-1=0.937  EER=0.064  lr=8.32e-06
 
 
 
-  [P2 ep  37]  loss=0.0047  Rank-1=0.925  EER=0.058  lr=5.13e-06
+  [P2 ep  37]  loss=0.0013  Rank-1=0.937  EER=0.056  lr=5.13e-06
 
 
 
-  [P2 ep  38]  loss=0.0013  Rank-1=0.925  EER=0.054  lr=2.84e-06
+  [P2 ep  38]  loss=0.0005  Rank-1=0.929  EER=0.054  lr=2.84e-06
 
 
 
-  [P2 ep  39]  loss=0.0018  Rank-1=0.925  EER=0.066  lr=1.46e-06
+  [P2 ep  39]  loss=0.0007  Rank-1=0.933  EER=0.056  lr=1.46e-06
 
 
 
-  [P2 ep  40]  loss=0.0015  Rank-1=0.925  EER=0.054  lr=1.00e-06
+  [P2 ep  40]  loss=0.0017  Rank-1=0.929  EER=0.054  lr=1.00e-06
 
 ============================================================
 Training complete
-  Best val Rank-1 : 0.929
-  Best val EER    : 0.068
+  Best val Rank-1 : 0.937
+  Best val EER    : 0.066
   best_model.pt   → models/seeds/dinov2b_gray_s2/best_model.pt
   last_model.pt   → models/seeds/dinov2b_gray_s2/last_model.pt
 ============================================================
 Device: cuda
 Checkpoint: models/seeds/dinov2b_gray_s2/best_model.pt
-  backbone=dinov2_b  embed_dim=512  checkpoint epoch=21  val Rank-1=0.929  EER=0.068
+  backbone=dinov2_b  embed_dim=512  checkpoint epoch=38  val Rank-1=0.937  EER=0.066
 Preproc: img_size=518  resize=letterbox  mean=(0.485, 0.456, 0.406)  std=(0.229, 0.224, 0.225)
 Extracting [train] (gray) [dinov2b_s2] — 2368 images …
 
@@ -2392,7 +2392,7 @@ Extracting [test] (gray) [dinov2b_s2] — 544 images …
 
   → (544, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/test_gray_dinov2b_s2_*.npy
 
-################ md_l384_color_s2  (2026-11-27 03:27:50) ################
+################ md_l384_color_s2  (2026-12-02 03:43:10) ################
 Device    : cuda
 Backbone  : megadescriptor_l  embed_dim=512
 Kind      : color  img_size=384  resize=stretch  mean=[0.5, 0.5, 0.5]  std=[0.5, 0.5, 0.5]
@@ -2618,7 +2618,7 @@ Extracting [test] (color) [md_l384_s2] — 544 images …
 
   → (544, 512)  saved to /home/stefan/HSP_Gelbbauchunke/embeddings/test_color_md_l384_s2_*.npy
 
-################ md_l384_gray_s2  (2026-11-27 04:33:47) ################
+################ md_l384_gray_s2  (2026-12-02 04:49:05) ################
 Device    : cuda
 Backbone  : megadescriptor_l  embed_dim=512
 Kind      : gray  img_size=384  resize=stretch  mean=[0.5, 0.5, 0.5]  std=[0.5, 0.5, 0.5]
@@ -2850,8 +2850,8 @@ Extracting [test] (gray) [md_l384_s2] — 544 images …
     mean over seeds ± SD over seeds [95 % bootstrap CI], in %
 
   model                         seeds  R1                      R5                      R10                     mAP                     EER                     
-  DINOv2+ArcFace RGB                3   85.0 ±0.2 [80.5, 88.9]  91.1 ±0.6 [87.5, 94.3]  92.3 ±0.9 [89.0, 95.3]  90.6 ±0.4 [88.4, 92.6]  19.9 ±1.0 [15.5, 22.9] 
-  DINOv2+ArcFace Mask               3   93.6 ±0.6 [89.9, 96.5]  96.9 ±0.4 [94.6, 98.7]  98.2 ±0.5 [96.6, 99.4]  95.5 ±0.7 [93.2, 97.3]   6.8 ±0.0 [ 4.6,  9.5] 
+  DINOv2+ArcFace RGB                3   84.1 ±0.2 [79.4, 88.3]  90.1 ±1.5 [86.1, 93.5]  91.2 ±0.8 [87.4, 94.4]  90.0 ±0.4 [88.0, 92.0]  19.3 ±1.8 [15.5, 22.6] 
+  DINOv2+ArcFace Mask               3   94.5 ±0.8 [91.1, 97.3]  97.0 ±0.5 [94.8, 99.0]  97.6 ±0.7 [95.8, 99.2]  96.5 ±0.2 [94.8, 97.9]   6.5 ±0.1 [ 4.2,  9.3] 
   MegaDescriptor RGB                1   36.5      [29.9, 42.9]  53.7      [46.8, 60.4]  61.2      [54.3, 67.9]  65.9      [60.4, 71.1]  38.6      [32.4, 44.7] 
   MegaDescriptor Mask               1   55.3      [47.5, 62.3]  72.5      [66.2, 78.5]  79.2      [73.3, 84.7]  72.0      [67.3, 76.3]  36.3      [29.9, 42.7] 
   MegaDescriptor+ArcFace RGB        3   62.2 ±2.9 [56.3, 68.0]  74.5 ±2.4 [68.6, 79.9]  78.7 ±1.5 [73.3, 83.6]  78.1 ±0.7 [75.1, 80.9]  29.6 ±2.8 [24.9, 33.8] 
@@ -2861,15 +2861,15 @@ Extracting [test] (gray) [md_l384_s2] — 544 images …
 
   Paired differences A − B (pp) [95 % CI]   * = CI excludes 0
   DINOv2+ArcFace Mask − DINOv2+ArcFace RGB
-    R1:  +8.6 [ +5.6,+12.0]*  R5:  +5.8 [ +3.4, +8.5]*  R10:  +5.9 [ +3.5, +8.6]*  mAP:  +4.9 [ +2.6, +7.1]*  EER: -13.0 [-15.6, -9.0]*
+    R1: +10.5 [ +7.4,+13.9]*  R5:  +6.9 [ +4.4, +9.9]*  R10:  +6.4 [ +4.0, +9.2]*  mAP:  +6.4 [ +4.4, +8.4]*  EER: -12.8 [-15.9, -9.5]*
   MegaDescriptor Mask − MegaDescriptor RGB
     R1: +18.8 [+10.9,+27.1]*  R5: +18.8 [+11.9,+25.4]*  R10: +18.0 [+11.6,+24.7]*  mAP:  +6.1 [ -0.8,+12.7]   EER:  -2.3 [-10.3, +5.7] 
   MegaDescriptor+ArcFace Mask − MegaDescriptor+ArcFace RGB
     R1: +19.1 [+12.9,+25.4]*  R5: +14.0 [ +9.2,+19.1]*  R10: +11.8 [ +7.6,+16.3]*  mAP:  +9.6 [ +5.7,+13.4]*  EER:  -6.9 [-11.5, -1.3]*
   MegaDescriptor+ArcFace RGB − DINOv2+ArcFace RGB
-    R1: -22.7 [-27.7,-18.1]*  R5: -16.6 [-21.1,-12.4]*  R10: -13.6 [-17.7,-10.1]*  mAP: -12.5 [-15.7, -9.3]*  EER:  +9.7 [ +5.6,+14.4]*
+    R1: -21.8 [-26.9,-17.1]*  R5: -15.6 [-20.3,-11.4]*  R10: -12.5 [-16.7, -8.8]*  mAP: -11.9 [-15.1, -8.9]*  EER: +10.3 [ +5.6,+14.7]*
   MegaDescriptor+ArcFace Mask − DINOv2+ArcFace Mask
-    R1: -12.3 [-16.7, -8.4]*  R5:  -8.4 [-12.0, -5.2]*  R10:  -7.7 [-11.2, -4.7]*  mAP:  -7.8 [-10.0, -5.6]*  EER: +15.8 [+12.0,+19.9]*
+    R1: -13.2 [-17.6, -9.3]*  R5:  -8.5 [-12.3, -5.2]*  R10:  -7.2 [-10.6, -4.1]*  mAP:  -8.8 [-11.1, -6.7]*  EER: +16.1 [+12.6,+20.0]*
   MegaDescriptor+ArcFace RGB − MegaDescriptor RGB
     R1: +25.8 [+20.1,+31.7]*  R5: +20.8 [+16.1,+25.7]*  R10: +17.5 [+13.1,+22.0]*  mAP: +12.2 [ +7.1,+17.7]*  EER:  -9.0 [-15.1, -3.5]*
   MegaDescriptor+ArcFace Mask − MegaDescriptor Mask
@@ -2883,8 +2883,8 @@ Extracting [test] (gray) [md_l384_s2] — 544 images …
     mean over seeds ± SD over seeds [95 % bootstrap CI], in %
 
   model                         seeds  R1                      R5                      R10                     mAP                     EER                     
-  DINOv2+ArcFace RGB                3   67.6 ±1.8 [60.3, 74.4]  77.0 ±2.1 [70.0, 83.3]  79.6 ±1.9 [72.6, 86.0]  85.2 ±1.1 [81.8, 88.2]  24.2 ±1.4 [20.5, 27.8] 
-  DINOv2+ArcFace Mask               3   83.2 ±0.8 [76.8, 88.9]  90.4 ±1.1 [85.5, 94.2]  92.4 ±1.1 [87.9, 95.8]  91.9 ±1.2 [88.4, 94.9]  13.4 ±0.6 [ 9.6, 16.7] 
+  DINOv2+ArcFace RGB                3   65.8 ±1.3 [58.1, 73.2]  77.0 ±2.1 [69.8, 83.6]  79.6 ±2.6 [72.6, 86.0]  83.1 ±0.8 [79.3, 86.6]  25.5 ±1.2 [21.7, 29.4] 
+  DINOv2+ArcFace Mask               3   84.2 ±0.8 [77.8, 89.8]  91.7 ±0.3 [86.9, 95.5]  92.9 ±1.1 [88.4, 96.4]  92.5 ±1.5 [88.8, 95.4]  14.0 ±1.7 [10.1, 17.8] 
   MegaDescriptor RGB                1   27.7      [19.8, 35.7]  38.8      [29.3, 48.1]  48.9      [40.1, 58.0]  61.4      [53.4, 69.2]  33.5      [28.9, 38.3] 
   MegaDescriptor Mask               1   47.9      [38.7, 56.3]  62.8      [53.9, 71.0]  66.0      [57.5, 74.1]  75.2      [69.2, 80.4]  33.4      [29.3, 38.5] 
   MegaDescriptor+ArcFace RGB        3   47.0 ±1.7 [38.4, 55.1]  59.2 ±1.1 [50.5, 67.2]  63.5 ±1.6 [55.6, 71.2]  74.2 ±0.4 [69.5, 78.4]  30.3 ±1.4 [26.4, 34.1] 
@@ -2894,15 +2894,15 @@ Extracting [test] (gray) [md_l384_s2] — 544 images …
 
   Paired differences A − B (pp) [95 % CI]   * = CI excludes 0
   DINOv2+ArcFace Mask − DINOv2+ArcFace RGB
-    R1: +15.6 [+10.4,+21.1]*  R5: +13.5 [ +8.2,+19.2]*  R10: +12.8 [ +7.5,+18.2]*  mAP:  +6.7 [ +2.6,+10.5]*  EER: -10.8 [-14.3, -7.5]*
+    R1: +18.4 [+13.1,+24.2]*  R5: +14.7 [ +8.9,+21.1]*  R10: +13.3 [ +7.6,+19.4]*  mAP:  +9.4 [ +5.0,+13.5]*  EER: -11.5 [-15.5, -7.9]*
   MegaDescriptor Mask − MegaDescriptor RGB
     R1: +20.2 [ +9.9,+29.9]*  R5: +23.9 [+15.9,+31.7]*  R10: +17.0 [ +9.0,+25.1]*  mAP: +13.9 [ +3.7,+23.3]*  EER:  -0.1 [ -5.7, +6.4] 
   MegaDescriptor+ArcFace Mask − MegaDescriptor+ArcFace RGB
     R1: +18.3 [+11.2,+25.0]*  R5: +14.9 [ +9.4,+20.6]*  R10: +14.0 [ +8.9,+19.4]*  mAP: +10.2 [ +5.8,+14.6]*  EER:  -3.1 [ -8.2, +1.8] 
   MegaDescriptor+ArcFace RGB − DINOv2+ArcFace RGB
-    R1: -20.6 [-26.2,-14.9]*  R5: -17.7 [-23.1,-12.7]*  R10: -16.1 [-20.9,-11.5]*  mAP: -11.0 [-15.2, -7.1]*  EER:  +6.1 [ +1.9,+10.1]*
+    R1: -18.8 [-24.3,-13.3]*  R5: -17.7 [-22.9,-12.8]*  R10: -16.1 [-21.0,-11.6]*  mAP:  -8.9 [-13.1, -4.9]*  EER:  +4.8 [ +0.5, +8.7]*
   MegaDescriptor+ArcFace Mask − DINOv2+ArcFace Mask
-    R1: -17.9 [-23.2,-12.8]*  R5: -16.3 [-22.3,-10.9]*  R10: -14.9 [-20.6, -9.5]*  mAP:  -7.5 [-11.2, -3.6]*  EER: +13.8 [+10.0,+17.8]*
+    R1: -19.0 [-24.2,-14.0]*  R5: -17.6 [-23.8,-11.7]*  R10: -15.4 [-21.5, -9.9]*  mAP:  -8.1 [-12.2, -3.9]*  EER: +13.2 [ +9.7,+16.8]*
   MegaDescriptor+ArcFace RGB − MegaDescriptor RGB
     R1: +19.3 [+13.6,+25.1]*  R5: +20.4 [+13.6,+27.2]*  R10: +14.5 [ +9.2,+19.9]*  mAP: +12.8 [ +5.1,+20.5]*  EER:  -3.1 [ -8.4, +1.8] 
   MegaDescriptor+ArcFace Mask − MegaDescriptor Mask
@@ -2911,4 +2911,4 @@ Extracting [test] (gray) [md_l384_s2] — 544 images …
     R1: +12.2 [ +5.7,+19.1]*  R5:  +8.5 [ +3.0,+14.5]*  R10:  +7.4 [ +2.7,+12.6]*  mAP:  +8.3 [ +3.3,+13.5]*  EER: -11.2 [-17.0, -6.2]*
 
   Saved → /home/stefan/HSP_Gelbbauchunke/embeddings/bootstrap_test.csv (+ _diffs.csv)
-DONE (2026-11-27 05:39:46). Tables: embeddings/bootstrap_{val,test}.csv
+DONE (2026-12-02 05:55:03). Tables: embeddings/bootstrap_{val,test}.csv

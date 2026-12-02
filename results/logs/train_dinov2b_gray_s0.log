@@ -46,164 +46,164 @@ Phase 2 – fine-tune  (40 epochs, last 6 blocks unfrozen)
 
 
 
-  [P2 ep   2]  loss=6.3228  Rank-1=0.455  EER=0.393  lr=2.98e-04  ← best
+  [P2 ep   2]  loss=6.3204  Rank-1=0.471  EER=0.398  lr=2.98e-04  ← best
 
 
 
-  [P2 ep   3]  loss=4.4310  Rank-1=0.635  EER=0.387  lr=2.96e-04  ← best
+  [P2 ep   3]  loss=4.4280  Rank-1=0.643  EER=0.380  lr=2.96e-04  ← best
 
 
 
-  [P2 ep   4]  loss=2.7588  Rank-1=0.784  EER=0.222  lr=2.93e-04  ← best
+  [P2 ep   4]  loss=2.7439  Rank-1=0.800  EER=0.237  lr=2.93e-04  ← best
 
 
 
-  [P2 ep   5]  loss=1.5120  Rank-1=0.812  EER=0.214  lr=2.89e-04  ← best
+  [P2 ep   5]  loss=1.4796  Rank-1=0.800  EER=0.242  lr=2.89e-04
 
 
 
-  [P2 ep   6]  loss=0.7286  Rank-1=0.851  EER=0.213  lr=2.84e-04  ← best
+  [P2 ep   6]  loss=0.7496  Rank-1=0.847  EER=0.238  lr=2.84e-04  ← best
 
 
 
-  [P2 ep   7]  loss=0.4837  Rank-1=0.910  EER=0.141  lr=2.78e-04  ← best
+  [P2 ep   7]  loss=0.5033  Rank-1=0.890  EER=0.161  lr=2.78e-04  ← best
 
 
 
-  [P2 ep   8]  loss=0.3177  Rank-1=0.878  EER=0.157  lr=2.71e-04
+  [P2 ep   8]  loss=0.3317  Rank-1=0.894  EER=0.139  lr=2.71e-04  ← best
 
 
 
-  [P2 ep   9]  loss=0.2186  Rank-1=0.910  EER=0.116  lr=2.64e-04
+  [P2 ep   9]  loss=0.2146  Rank-1=0.902  EER=0.145  lr=2.64e-04  ← best
 
 
 
-  [P2 ep  10]  loss=0.1758  Rank-1=0.906  EER=0.094  lr=2.56e-04
+  [P2 ep  10]  loss=0.1684  Rank-1=0.914  EER=0.104  lr=2.56e-04  ← best
 
 
 
-  [P2 ep  11]  loss=0.0989  Rank-1=0.929  EER=0.099  lr=2.48e-04  ← best
+  [P2 ep  11]  loss=0.0992  Rank-1=0.918  EER=0.091  lr=2.48e-04  ← best
 
 
 
-  [P2 ep  12]  loss=0.0587  Rank-1=0.910  EER=0.087  lr=2.38e-04
+  [P2 ep  12]  loss=0.0923  Rank-1=0.918  EER=0.095  lr=2.38e-04
 
 
 
-  [P2 ep  13]  loss=0.0656  Rank-1=0.925  EER=0.095  lr=2.29e-04
+  [P2 ep  13]  loss=0.0691  Rank-1=0.918  EER=0.116  lr=2.29e-04
 
 
 
-  [P2 ep  14]  loss=0.0443  Rank-1=0.925  EER=0.085  lr=2.18e-04
+  [P2 ep  14]  loss=0.0570  Rank-1=0.925  EER=0.097  lr=2.18e-04  ← best
 
 
 
-  [P2 ep  15]  loss=0.0608  Rank-1=0.925  EER=0.066  lr=2.08e-04
+  [P2 ep  15]  loss=0.0547  Rank-1=0.925  EER=0.074  lr=2.08e-04
 
 
 
-  [P2 ep  16]  loss=0.0258  Rank-1=0.922  EER=0.081  lr=1.97e-04
+  [P2 ep  16]  loss=0.0232  Rank-1=0.929  EER=0.079  lr=1.97e-04  ← best
 
 
 
-  [P2 ep  17]  loss=0.0134  Rank-1=0.929  EER=0.075  lr=1.85e-04
+  [P2 ep  17]  loss=0.0237  Rank-1=0.929  EER=0.074  lr=1.85e-04
 
 
 
-  [P2 ep  18]  loss=0.0116  Rank-1=0.925  EER=0.077  lr=1.74e-04
+  [P2 ep  18]  loss=0.0227  Rank-1=0.945  EER=0.064  lr=1.74e-04  ← best
 
 
 
-  [P2 ep  19]  loss=0.0179  Rank-1=0.918  EER=0.077  lr=1.62e-04
+  [P2 ep  19]  loss=0.0214  Rank-1=0.941  EER=0.079  lr=1.62e-04
 
 
 
-  [P2 ep  20]  loss=0.0057  Rank-1=0.918  EER=0.078  lr=1.50e-04
+  [P2 ep  20]  loss=0.0046  Rank-1=0.945  EER=0.064  lr=1.50e-04
 
 
 
-  [P2 ep  21]  loss=0.0084  Rank-1=0.922  EER=0.075  lr=1.39e-04
+  [P2 ep  21]  loss=0.0138  Rank-1=0.937  EER=0.064  lr=1.39e-04
 
 
 
-  [P2 ep  22]  loss=0.0006  Rank-1=0.922  EER=0.079  lr=1.27e-04
+  [P2 ep  22]  loss=0.0039  Rank-1=0.929  EER=0.068  lr=1.27e-04
 
 
 
-  [P2 ep  23]  loss=0.0007  Rank-1=0.922  EER=0.089  lr=1.16e-04
+  [P2 ep  23]  loss=0.0011  Rank-1=0.941  EER=0.071  lr=1.16e-04
 
 
 
-  [P2 ep  24]  loss=0.0007  Rank-1=0.925  EER=0.070  lr=1.04e-04
+  [P2 ep  24]  loss=0.0039  Rank-1=0.933  EER=0.060  lr=1.04e-04
 
 
 
-  [P2 ep  25]  loss=0.0038  Rank-1=0.925  EER=0.070  lr=9.33e-05
+  [P2 ep  25]  loss=0.0033  Rank-1=0.933  EER=0.058  lr=9.33e-05
 
 
 
-  [P2 ep  26]  loss=0.0019  Rank-1=0.925  EER=0.072  lr=8.26e-05
+  [P2 ep  26]  loss=0.0038  Rank-1=0.937  EER=0.058  lr=8.26e-05
 
 
 
-  [P2 ep  27]  loss=0.0013  Rank-1=0.929  EER=0.070  lr=7.24e-05
+  [P2 ep  27]  loss=0.0038  Rank-1=0.937  EER=0.063  lr=7.24e-05
 
 
 
-  [P2 ep  28]  loss=0.0009  Rank-1=0.929  EER=0.079  lr=6.26e-05
+  [P2 ep  28]  loss=0.0012  Rank-1=0.941  EER=0.054  lr=6.26e-05
 
 
 
-  [P2 ep  29]  loss=0.0014  Rank-1=0.929  EER=0.070  lr=5.34e-05
+  [P2 ep  29]  loss=0.0011  Rank-1=0.937  EER=0.062  lr=5.34e-05
 
 
 
-  [P2 ep  30]  loss=0.0030  Rank-1=0.929  EER=0.085  lr=4.48e-05
+  [P2 ep  30]  loss=0.0013  Rank-1=0.937  EER=0.066  lr=4.48e-05
 
 
 
-  [P2 ep  31]  loss=0.0025  Rank-1=0.929  EER=0.068  lr=3.68e-05
+  [P2 ep  31]  loss=0.0015  Rank-1=0.929  EER=0.064  lr=3.68e-05
 
 
 
-  [P2 ep  32]  loss=0.0005  Rank-1=0.933  EER=0.071  lr=2.96e-05  ← best
+  [P2 ep  32]  loss=0.0006  Rank-1=0.933  EER=0.058  lr=2.96e-05
 
 
 
-  [P2 ep  33]  loss=0.0020  Rank-1=0.929  EER=0.068  lr=2.30e-05
+  [P2 ep  33]  loss=0.0008  Rank-1=0.933  EER=0.060  lr=2.30e-05
 
 
 
-  [P2 ep  34]  loss=0.0027  Rank-1=0.937  EER=0.068  lr=1.73e-05  ← best
+  [P2 ep  34]  loss=0.0052  Rank-1=0.933  EER=0.056  lr=1.73e-05
 
 
 
-  [P2 ep  35]  loss=0.0010  Rank-1=0.933  EER=0.066  lr=1.24e-05
+  [P2 ep  35]  loss=0.0009  Rank-1=0.937  EER=0.058  lr=1.24e-05
 
 
 
-  [P2 ep  36]  loss=0.0021  Rank-1=0.925  EER=0.066  lr=8.32e-06
+  [P2 ep  36]  loss=0.0017  Rank-1=0.937  EER=0.058  lr=8.32e-06
 
 
 
-  [P2 ep  37]  loss=0.0019  Rank-1=0.929  EER=0.077  lr=5.13e-06
+  [P2 ep  37]  loss=0.0055  Rank-1=0.937  EER=0.060  lr=5.13e-06
 
 
 
-  [P2 ep  38]  loss=0.0013  Rank-1=0.933  EER=0.075  lr=2.84e-06
+  [P2 ep  38]  loss=0.0007  Rank-1=0.937  EER=0.064  lr=2.84e-06
 
 
 
-  [P2 ep  39]  loss=0.0022  Rank-1=0.933  EER=0.070  lr=1.46e-06
+  [P2 ep  39]  loss=0.0036  Rank-1=0.937  EER=0.062  lr=1.46e-06
 
 
 
-  [P2 ep  40]  loss=0.0019  Rank-1=0.925  EER=0.070  lr=1.00e-06
+  [P2 ep  40]  loss=0.0037  Rank-1=0.933  EER=0.062  lr=1.00e-06
 
 ============================================================
 Training complete
-  Best val Rank-1 : 0.937
-  Best val EER    : 0.068
+  Best val Rank-1 : 0.945
+  Best val EER    : 0.064
   best_model.pt   → models/seeds/dinov2b_gray_s0/best_model.pt
   last_model.pt   → models/seeds/dinov2b_gray_s0/last_model.pt
 ============================================================

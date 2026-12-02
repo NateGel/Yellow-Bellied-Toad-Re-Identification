@@ -3,7 +3,8 @@ Data/*.zip
 Data/*.sqlite
 Data/ml_net/
 extracted/
-embeddings/
+# working embeddings (top level only); results/embeddings/ holds the archived ones and IS tracked
+/embeddings/
 
 # Python
 .venv/

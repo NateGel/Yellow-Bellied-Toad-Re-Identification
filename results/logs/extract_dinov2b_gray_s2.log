@@ -1,6 +1,6 @@
 Device: cuda
 Checkpoint: models/seeds/dinov2b_gray_s2/best_model.pt
-  backbone=dinov2_b  embed_dim=512  checkpoint epoch=21  val Rank-1=0.929  EER=0.068
+  backbone=dinov2_b  embed_dim=512  checkpoint epoch=38  val Rank-1=0.937  EER=0.066
 Preproc: img_size=518  resize=letterbox  mean=(0.485, 0.456, 0.406)  std=(0.229, 0.224, 0.225)
 Extracting [train] (gray) [dinov2b_s2] — 2368 images …
 
