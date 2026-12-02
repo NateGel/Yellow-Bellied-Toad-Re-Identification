@@ -1,0 +1,7 @@
+# build artifacts (regenerate with build.sh)
+*.aux
+*.log
+*.out
+bericht.pdf
+tab_*.tex
+diff_*.tex
