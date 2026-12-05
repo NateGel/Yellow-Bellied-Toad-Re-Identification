@@ -21,3 +21,6 @@ models/**/*.pt
 
 # Jupyter scratch
 .ipynb_checkpoints/
+
+# Model-release staging (scripts.build_model_release)
+/release/

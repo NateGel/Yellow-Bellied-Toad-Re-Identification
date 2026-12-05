@@ -186,10 +186,28 @@ run of `run_seeds.sh` reproduced MegaDescriptor exactly and the DINOv2-B means w
 
 ## Model checkpoints
 
-Checkpoints are too large for git (DINOv2-B ≈ 350 MB, MegaDescriptor-L ≈ 800 MB each)
-and are distributed separately; the download link will be added here. Each checkpoint
-stores its training arguments, including the input preprocessing, so
-`scripts/extract_embeddings.py --checkpoint <file>` reproduces the embeddings.
+All trained checkpoints are archived on Zenodo:
+**[doi:10.5281/zenodo.24788657](https://doi.org/10.5281/zenodo.24788657)** (8.3 GB, 15 files).
+They are too large for git (DINOv2-B ≈ 350 MB, MegaDescriptor-L ≈ 800 MB each).
+
+| Files | Model |
+|---|---|
+| `dinov2b_{rgb,mask}_seed{0,1,2}.pt` | DINOv2-B + ArcFace, seeds 0–2 (reported means) |
+| `megadescriptor-l384_{rgb,mask}_seed{0,1,2}.pt` | MegaDescriptor-L-384 + ArcFace, seeds 0–2 |
+| `dinov2b_{rgb,mask}_original.pt` | original DINOv2-B runs (warm start of the dual model) |
+| `dual-branch_ft.pt` | dual-branch RGB + mask, fine-tuned |
+
+Each checkpoint stores its training arguments, including the input preprocessing:
+
+```bash
+sha256sum -c SHA256SUMS
+python -m scripts.extract_embeddings --checkpoint dinov2b_mask_seed0.pt --kind gray
+python -m scripts.extract_dual --checkpoint dual-branch_ft.pt
+```
+
+The seed checkpoints reproduce the archived embeddings in `results/embeddings/`
+bit-identically. The release package is built with `python -m scripts.build_model_release`
+and uploaded with `scripts/zenodo_upload.py` (model card: [`docs/zenodo/`](docs/zenodo/)).
 
 Licences: the fine-tuned MegaDescriptor checkpoints are derived from weights under
 CC BY-NC 4.0 (non-commercial); DINOv2 weights are Apache 2.0.

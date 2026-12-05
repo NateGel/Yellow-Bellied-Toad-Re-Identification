@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "title": "Yellow-bellied toad re-identification: fine-tuned DINOv2 and MegaDescriptor checkpoints (RGB and belly-pattern masks)",
+    "upload_type": "dataset",
+    "description": "<p>Trained checkpoints for individual re-identification of yellow-bellied toads (<i>Bombina variegata</i>) from belly-pattern photographs, comparing RGB belly crops with binary belly-pattern masks. Contents: DINOv2-B + ArcFace and MegaDescriptor-L-384 + ArcFace, RGB and mask, seeds 0, 1, 2 (12 checkpoints); the original DINOv2-B RGB and mask runs; and a fine-tuned dual-branch RGB + mask model.</p><p>See README.md for the file list, test results and usage, and LICENSE.md for the licence terms. Code, training recipe and evaluation: https://github.com/NateGel/HSP_Gelbbauchunke</p>",
+    "creators": [
+      {"name": "Gellrich, Nathan", "affiliation": "Ostbayerische Technische Hochschule Regensburg", "orcid": ""},
+      {"name": "Häring, Franz", "affiliation": "Ostbayerische Technische Hochschule Regensburg", "orcid": ""},
+      {"name": "Lang, Stefan", "affiliation": "Ostbayerische Technische Hochschule Regensburg", "orcid": ""},
+      {"name": "Vogl, Stefanie", "affiliation": "Ostbayerische Technische Hochschule Regensburg", "orcid": ""}
+    ],
+    "access_right": "open",
+    "license": "cc-by-nc-4.0",
+    "keywords": ["Bombina variegata", "yellow-bellied toad", "re-identification", "animal re-identification", "DINOv2", "MegaDescriptor", "ArcFace", "metric learning"],
+    "related_identifiers": [
+      {"identifier": "https://github.com/NateGel/HSP_Gelbbauchunke", "relation": "isSupplementTo", "resource_type": "software"}
+    ],
+    "version": "1.0",
+    "prereserve_doi": true
+  }
+}
